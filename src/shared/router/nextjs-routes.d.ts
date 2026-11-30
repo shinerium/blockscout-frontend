@@ -75,6 +75,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/name-services">
     | DynamicRoute<"/name-services/clusters/[name]", { "name": string }>
     | DynamicRoute<"/name-services/domains/[name]", { "name": string }>
+    | StaticRoute<"/node-sync">
     | DynamicRoute<"/op/[hash]", { "hash": string }>
     | DynamicRoute<"/operation/[id]", { "id": string }>
     | StaticRoute<"/operations">
