@@ -5,6 +5,7 @@ import React from 'react';
 
 import type { NavItemInternal, NavItem, NavGroupItem } from './types';
 
+import { getNodeSyncNavItem } from 'src/features/chain-variants/shinerium/utils/node-sync-nav-item';
 import { getWithdrawalsNaming } from 'src/features/chain-variants/shinerium/utils/withdrawals-naming';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
@@ -340,12 +341,7 @@ export default function useNavItems(): ReturnType {
       };
     })();
 
-    const nodeSyncNavItem: NavItem | null = config.features.shinerium.isEnabled ? {
-      text: 'Node sync',
-      nextRoute: { pathname: '/node-sync' as const },
-      icon: 'refresh',
-      isActive: pathname === '/node-sync',
-    } : null;
+    const nodeSyncNavItem = getNodeSyncNavItem(pathname);
 
     const otherNavItems: Array<NavItem> | Array<Array<NavItem>> = [
       config.features.multichain.isEnabled ? {
