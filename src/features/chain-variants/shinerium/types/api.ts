@@ -120,6 +120,17 @@ export interface ShineriumJoinedSeal {
   readonly tier: string | null;
 }
 
+export interface ShineriumCheckpoint {
+  readonly checkpoint: string;
+  readonly number: number;
+  readonly hash: string;
+  readonly time: number;
+  readonly timestamp: string;
+  readonly epoch: number | null;
+  readonly is_indexed: boolean;
+  readonly genesis_hash: string | null;
+}
+
 export interface ShineriumEpochProgress {
   readonly number: number;
   readonly started_at: string;

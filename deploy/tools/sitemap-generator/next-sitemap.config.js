@@ -224,6 +224,11 @@ module.exports = {
           return null;
         }
         break;
+      case '/node-sync':
+        if (process.env.NEXT_PUBLIC_SHINERIUM_ENABLED !== 'true') {
+          return null;
+        }
+        break;
       case '/epochs':
         if (process.env.NEXT_PUBLIC_CELO_ENABLED !== 'true') {
           return null;

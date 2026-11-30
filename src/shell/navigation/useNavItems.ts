@@ -340,6 +340,13 @@ export default function useNavItems(): ReturnType {
       };
     })();
 
+    const nodeSyncNavItem: NavItem | null = config.features.shinerium.isEnabled ? {
+      text: 'Node sync',
+      nextRoute: { pathname: '/node-sync' as const },
+      icon: 'refresh',
+      isActive: pathname === '/node-sync',
+    } : null;
+
     const otherNavItems: Array<NavItem> | Array<Array<NavItem>> = [
       config.features.multichain.isEnabled ? {
         text: 'Verify contract',
@@ -383,6 +390,7 @@ export default function useNavItems(): ReturnType {
       } : null,
       statsNavItem,
       apiNavItem,
+      nodeSyncNavItem,
       {
         text: 'Other',
         icon: 'navigation/other',

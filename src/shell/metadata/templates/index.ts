@@ -563,6 +563,17 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
     },
     og: OG_ROOT_PAGE,
   },
+  '/node-sync': {
+    metadata: {
+      title: {
+        'default': '%chain_name% node sync checkpoint',
+      },
+      description: {
+        'default': 'The latest %chain_name% sync checkpoint for a node that joins the network or comes back after more than a week.',
+      },
+    },
+    og: OG_ROOT_PAGE,
+  },
   '/metadata/[hash]': {
     metadata: {
       title: {

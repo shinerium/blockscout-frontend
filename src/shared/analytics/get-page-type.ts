@@ -60,6 +60,7 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/epochs': 'Epochs',
   '/epochs/[number]': 'Epoch details',
   '/metadata/[hash]': 'Metadata details',
+  '/node-sync': 'Node sync',
   '/gas-tracker': 'Gas tracker',
   '/token-transfers': 'Token transfers',
   '/advanced-filter': 'Advanced filter',

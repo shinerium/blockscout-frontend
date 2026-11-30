@@ -3,6 +3,7 @@
 import type {
   ShineriumAccount,
   ShineriumBlockConsensus,
+  ShineriumCheckpoint,
   ShineriumEpoch,
   ShineriumEpochDetailed,
   ShineriumEpochProgress,
@@ -56,6 +57,17 @@ export const SHINERIUM_EPOCH: ShineriumEpoch = {
   joined_seal: null,
   removed_count: 0,
   is_current: false,
+};
+
+export const SHINERIUM_CHECKPOINT: ShineriumCheckpoint = {
+  checkpoint: '1146030:0xb5814956101f749813b2e1e7f20932c003ed5f5644077fa9ea6173d304cc6557:1795968362',
+  number: 1146030,
+  hash: '0xb5814956101f749813b2e1e7f20932c003ed5f5644077fa9ea6173d304cc6557',
+  time: 1795968362,
+  timestamp: '2026-11-29T16:06:02Z',
+  epoch: 4819,
+  is_indexed: true,
+  genesis_hash: '0xdd7d014c4f3d1c3a7a3c4b5f6e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6fe750',
 };
 
 export const SHINERIUM_EPOCH_PROGRESS: ShineriumEpochProgress = {
