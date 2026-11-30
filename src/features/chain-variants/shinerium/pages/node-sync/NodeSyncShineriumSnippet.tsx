@@ -22,7 +22,7 @@ const NodeSyncShineriumSnippet = ({ code, isLoading }: Props) => {
         borderRadius="base"
         p={{ base: 2, lg: 3 }}
       >
-        <Code flexGrow={ 1 } minW={ 0 } display="block" bgColor="transparent" whiteSpace="pre-wrap" wordBreak="break-all" textStyle="sm">
+        <Code flexGrow={ 1 } minW={ 0 } display="block" bgColor="transparent" whiteSpace="pre" overflowX="auto" textStyle="sm">
           { code }
         </Code>
         <CopyToClipboard text={ code } ml={ 0 } flexShrink={ 0 }/>

@@ -31,7 +31,7 @@ const NodeSyncShineriumGuide = ({ data, isLoading }: Props) => {
   const jsonUrl = buildUrl('core:shinerium_checkpoint', undefined, undefined, true);
 
   return (
-    <VStack alignItems="stretch" gap={ 3 } maxW="900px">
+    <VStack alignItems="stretch" gap={ 3 } maxW="1000px">
       <Heading level="3" mt={ 8 }>Use it</Heading>
       <Box>
         On the node, put the flag in <Code>NODE_ARGS</Code> of <Code>shinenode.env</Code> before <Code>./initShine.sh</Code>:
@@ -66,7 +66,7 @@ const NodeSyncShineriumGuide = ({ data, isLoading }: Props) => {
 
       <Heading level="3" mt={ 8 }>For scripts</Heading>
       <Box>
-        The same checkpoint as JSON, at <Link href={ jsonUrl } external wordBreak="break-all">{ jsonUrl }</Link>:
+        The same checkpoint as JSON: <Link href={ jsonUrl } external wordBreak="break-all">{ jsonUrl }</Link>
       </Box>
       <NodeSyncShineriumSnippet code={ getCheckpointJsonCommand(jsonUrl) } isLoading={ isLoading }/>
     </VStack>
