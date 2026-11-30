@@ -5,17 +5,15 @@ import React from 'react';
 
 import type { ShineriumCheckpoint } from 'src/features/chain-variants/shinerium/types/api';
 
-import config from 'src/config';
-
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 
 import ShineriumEpochEntity from 'src/features/chain-variants/shinerium/components/ShineriumEpochEntity';
 import { getCheckpointFlag } from 'src/features/chain-variants/shinerium/utils/checkpoint';
 
+import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoTimestamp from 'src/shared/detailed-info/DetailedInfoTimestamp';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
-
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';

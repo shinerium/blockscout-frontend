@@ -5,8 +5,6 @@ import React from 'react';
 
 import type { ShineriumCheckpoint } from 'src/features/chain-variants/shinerium/types/api';
 
-import config from 'src/config';
-
 import buildUrl from 'src/api/utils/build-url';
 
 import {
@@ -15,6 +13,8 @@ import {
   getCheckpointRpcCommand,
   toQuantity,
 } from 'src/features/chain-variants/shinerium/utils/checkpoint';
+
+import config from 'src/config';
 
 import { Heading } from 'src/toolkit/chakra/heading';
 import { Link } from 'src/toolkit/chakra/link';
