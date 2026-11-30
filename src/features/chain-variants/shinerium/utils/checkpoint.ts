@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { DAY } from 'src/toolkit/utils/consts';
+import { DAY, SECOND } from 'src/toolkit/utils/consts';
 
 export const CHECKPOINT_MAX_AGE = 7 * DAY;
 export const CHECKPOINT_MAX_AGE_LIMIT = 14 * DAY;
+
+export function getCheckpointUsableUntil(time: number, maxAge: number): number {
+  return time * SECOND + maxAge;
+}
 
 export function getCheckpointFlag(checkpoint: string): string {
   return `--checkpoint ${ checkpoint }`;

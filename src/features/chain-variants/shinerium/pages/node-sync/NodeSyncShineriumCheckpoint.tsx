@@ -8,12 +8,19 @@ import type { ShineriumCheckpoint } from 'src/features/chain-variants/shinerium/
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 
 import ShineriumEpochEntity from 'src/features/chain-variants/shinerium/components/ShineriumEpochEntity';
-import { getCheckpointFlag } from 'src/features/chain-variants/shinerium/utils/checkpoint';
+import {
+  CHECKPOINT_MAX_AGE,
+  CHECKPOINT_MAX_AGE_LIMIT,
+  getCheckpointFlag,
+  getCheckpointUsableUntil,
+} from 'src/features/chain-variants/shinerium/utils/checkpoint';
 
 import config from 'src/config';
+import Time from 'src/shared/date-and-time/Time';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import DetailedInfoTimestamp from 'src/shared/detailed-info/DetailedInfoTimestamp';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
+import TextSeparator from 'src/shared/texts/TextSeparator';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -75,14 +82,27 @@ const NodeSyncShineriumCheckpoint = ({ data, isLoading }: Props) => {
           <CopyToClipboard text={ data.hash } isLoading={ isLoading }/>
         </DetailedInfo.ItemValue>
 
-        <DetailedInfo.ItemLabel
-          hint="A node takes a checkpoint up to 7 days old, 14 days at most with --checkpoint.maxage 336h"
-          isLoading={ isLoading }
-        >
+        <DetailedInfo.ItemLabel hint="The block's time, from which a node counts the checkpoint's age" isLoading={ isLoading }>
           Time
         </DetailedInfo.ItemLabel>
         <DetailedInfo.ItemValue>
           <DetailedInfoTimestamp timestamp={ data.timestamp } isLoading={ isLoading }/>
+        </DetailedInfo.ItemValue>
+
+        <DetailedInfo.ItemLabel
+          hint="A node starts from a checkpoint up to 7 days old, or up to 14 days old with --checkpoint.maxage 336h, which no setting goes beyond"
+          isLoading={ isLoading }
+        >
+          Usable until
+        </DetailedInfo.ItemLabel>
+        <DetailedInfo.ItemValue multiRow>
+          <Skeleton loading={ isLoading } display="flex" flexWrap="wrap" columnGap={ 1 }>
+            <Time timestamp={ getCheckpointUsableUntil(data.time, CHECKPOINT_MAX_AGE) }/>
+            <Box as="span" color="text.secondary">by default</Box>
+            <TextSeparator/>
+            <Time timestamp={ getCheckpointUsableUntil(data.time, CHECKPOINT_MAX_AGE_LIMIT) }/>
+            <Box as="span" color="text.secondary">with --checkpoint.maxage 336h</Box>
+          </Skeleton>
         </DetailedInfo.ItemValue>
 
         <DetailedInfo.ItemLabel

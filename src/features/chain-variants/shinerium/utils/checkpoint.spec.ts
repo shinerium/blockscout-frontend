@@ -9,6 +9,7 @@ import {
   getCheckpointJsonCommand,
   getCheckpointNodeArgs,
   getCheckpointRpcCommand,
+  getCheckpointUsableUntil,
   toQuantity,
 } from './checkpoint';
 
@@ -51,9 +52,12 @@ describe('getCheckpointJsonCommand', () => {
   });
 });
 
-describe('the checkpoint age limits', () => {
-  it('are the node\'s: 7 days, and 14 days at most with --checkpoint.maxage', () => {
-    expect(CHECKPOINT_MAX_AGE).toBe(604_800_000);
-    expect(CHECKPOINT_MAX_AGE_LIMIT).toBe(1_209_600_000);
+describe('getCheckpointUsableUntil', () => {
+  it('is 7 days after the block\'s time for a node with the default limit', () => {
+    expect(getCheckpointUsableUntil(1795968362, CHECKPOINT_MAX_AGE)).toBe(1796573162000);
+  });
+
+  it('is 14 days after it with --checkpoint.maxage 336h, the most a node takes', () => {
+    expect(getCheckpointUsableUntil(1795968362, CHECKPOINT_MAX_AGE_LIMIT)).toBe(1797177962000);
   });
 });
