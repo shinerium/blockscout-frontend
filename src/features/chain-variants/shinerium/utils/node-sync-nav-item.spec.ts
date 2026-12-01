@@ -13,7 +13,7 @@ describe('getNodeSyncNavItem', () => {
       expect(getNodeSyncNavItem('/node-sync')).toEqual({
         text: 'Node sync',
         nextRoute: { pathname: '/node-sync' },
-        icon: 'refresh',
+        icon: 'navigation/node_sync',
         isActive: true,
       });
       expect(getNodeSyncNavItem('/blocks')).toMatchObject({ isActive: false });

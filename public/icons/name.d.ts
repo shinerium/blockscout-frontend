@@ -125,6 +125,7 @@
 	| "navigation/merits_with_dot"
 	| "navigation/merits"
 	| "navigation/name_services"
+	| "navigation/node_sync"
 	| "navigation/operation"
 	| "navigation/other"
 	| "navigation/output_roots"

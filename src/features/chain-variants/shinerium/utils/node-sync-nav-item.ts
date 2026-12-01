@@ -14,7 +14,7 @@ export function getNodeSyncNavItem(pathname: Route['pathname']): NavItem | null 
   return {
     text: 'Node sync',
     nextRoute: { pathname: '/node-sync' },
-    icon: 'refresh',
+    icon: 'navigation/node_sync',
     isActive: pathname === '/node-sync',
   };
 }
