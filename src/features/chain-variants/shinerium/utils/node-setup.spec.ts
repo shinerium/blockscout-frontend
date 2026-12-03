@@ -4,7 +4,8 @@ import { describe, it, expect } from 'vitest';
 
 import { getBootnodesToml, getEnodeHost, getInstallCommands } from './node-setup';
 
-const ENODE = 'enode://fdeabf73c9ff9e1696a839ec5165b0cb932aa9b094a90f623838ec4a216aeeb35c8a1688838b8109f7c124927c4553fa11b5a621bba70fb8c309a0bab3b6ee2b@boot01.shinerium.org:15019';
+const NODE_ID = 'fdeabf73c9ff9e1696a839ec5165b0cb932aa9b094a90f623838ec4a216aeeb35c8a1688838b8109f7c124927c4553fa11b5a621bba70fb8c309a0bab3b6ee2b';
+const ENODE = `enode://${ NODE_ID }@boot01.shinerium.org:15019`;
 
 describe('getInstallCommands', () => {
   it('checks the installer against the release\'s signature before it runs it', () => {
