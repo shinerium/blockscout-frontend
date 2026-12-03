@@ -95,7 +95,6 @@ const schema = yup
     NEXT_PUBLIC_DATA_AVAILABILITY_ENABLED: yup.boolean(),
     NEXT_PUBLIC_ADVANCED_FILTER_ENABLED: yup.boolean(),
     NEXT_PUBLIC_CELO_ENABLED: yup.boolean(),
-    NEXT_PUBLIC_SHINERIUM_ENABLED: yup.boolean(),
     NEXT_PUBLIC_DEX_POOLS_ENABLED: yup.boolean()
       .when('NEXT_PUBLIC_CONTRACT_INFO_API_HOST', {
         is: (value: string) => Boolean(value),
@@ -186,6 +185,7 @@ const schema = yup
   .concat(featuresSchemas.multichainButtonSchema)
   .concat(featuresSchemas.nameServicesSchema)
   .concat(featuresSchemas.rollupSchema)
+  .concat(featuresSchemas.shineriumSchema)
   .concat(featuresSchemas.tacSchema)
   .concat(featuresSchemas.userOpsSchema)
   .concat(featuresSchemas.zetaChainSchema)

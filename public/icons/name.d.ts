@@ -141,6 +141,7 @@
 	| "navigation/user_op"
 	| "navigation/validator"
 	| "navigation/verified_contracts"
+	| "navigation/wallet"
 	| "navigation/watchlist"
 	| "navigation/withdrawals"
 	| "networks"

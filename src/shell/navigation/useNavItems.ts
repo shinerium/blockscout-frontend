@@ -5,7 +5,7 @@ import React from 'react';
 
 import type { NavItemInternal, NavItem, NavGroupItem } from './types';
 
-import { getNodeSyncNavItem } from 'src/features/chain-variants/shinerium/utils/node-sync-nav-item';
+import { getNodesNavItem, getWalletNavItem } from 'src/features/chain-variants/shinerium/utils/nav-items';
 import { getWithdrawalsNaming } from 'src/features/chain-variants/shinerium/utils/withdrawals-naming';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
@@ -341,7 +341,8 @@ export default function useNavItems(): ReturnType {
       };
     })();
 
-    const nodeSyncNavItem = getNodeSyncNavItem(pathname);
+    const walletNavItem = getWalletNavItem(pathname);
+    const nodesNavItem = getNodesNavItem(pathname);
 
     const otherNavItems: Array<NavItem> | Array<Array<NavItem>> = [
       config.features.multichain.isEnabled ? {
@@ -385,8 +386,9 @@ export default function useNavItems(): ReturnType {
         isActive: pathname.startsWith('/app') || pathname.startsWith('/essential-dapps'),
       } : null,
       statsNavItem,
+      walletNavItem,
       apiNavItem,
-      nodeSyncNavItem,
+      nodesNavItem,
       {
         text: 'Other',
         icon: 'navigation/other',

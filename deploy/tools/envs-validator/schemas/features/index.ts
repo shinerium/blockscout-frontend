@@ -13,6 +13,7 @@ export * from './megaEth';
 export * from './multichainButton';
 export * from './nameServices';
 export * from './rollup';
+export * from './shinerium';
 export * from './tac';
 export * from './userOps';
 export * from './zetaChain';
