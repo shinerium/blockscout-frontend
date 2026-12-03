@@ -574,6 +574,39 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
     },
     og: OG_ROOT_PAGE,
   },
+  '/nodes': {
+    metadata: {
+      title: {
+        'default': '%chain_name% nodes: the latest Shine release',
+      },
+      description: {
+        'default': 'The latest release of Shine, the %chain_name% node software, its release keys, and how to install and update a node.',
+      },
+    },
+    og: OG_ROOT_PAGE,
+  },
+  '/rpc': {
+    metadata: {
+      title: {
+        'default': '%chain_name% RPC and bootnodes',
+      },
+      description: {
+        'default': 'The public RPC and WebSocket addresses, the chain ID and the bootnodes of %chain_name%.',
+      },
+    },
+    og: OG_ROOT_PAGE,
+  },
+  '/wallet': {
+    metadata: {
+      title: {
+        'default': '%chain_name% wallet: ShineKey',
+      },
+      description: {
+        'default': 'ShineKey, the official web wallet of %chain_name%, with optional post-quantum protection, and the facts of its release.',
+      },
+    },
+    og: OG_ROOT_PAGE,
+  },
   '/metadata/[hash]': {
     metadata: {
       title: {

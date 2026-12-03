@@ -332,6 +332,15 @@ export const shinerium: Guard = (chainConfig: typeof config) => async() => {
   }
 };
 
+export const shineriumWallet: Guard = (chainConfig: typeof config) => async() => {
+  const feature = chainConfig.features.shinerium;
+  if (!feature.isEnabled || !feature.walletUrl) {
+    return {
+      notFound: true,
+    };
+  }
+};
+
 export const interopMessages: Guard = (chainConfig: typeof config) => async() => {
   const rollupFeature = chainConfig.features.rollup;
   if (!rollupFeature.isEnabled || !rollupFeature.interopEnabled) {

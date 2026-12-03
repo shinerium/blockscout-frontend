@@ -51,5 +51,7 @@ export const celo = factory([ guards.celo ]);
 export const epochs = factory([ guards.epochs ]);
 export const shineriumMetadata = factory([ guards.shinerium ]);
 export const shineriumNodeSync = factory([ guards.shinerium ]);
+export const shineriumNodes = factory([ guards.shinerium ]);
+export const shineriumWallet = factory([ guards.shineriumWallet ]);
 export const interopMessages = factory([ guards.interopMessages ]);
 export const multichain = factory([ guards.multichain ]);

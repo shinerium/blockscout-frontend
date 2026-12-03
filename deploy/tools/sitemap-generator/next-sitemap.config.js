@@ -225,7 +225,14 @@ module.exports = {
         }
         break;
       case '/node-sync':
+      case '/nodes':
+      case '/rpc':
         if (process.env.NEXT_PUBLIC_SHINERIUM_ENABLED !== 'true') {
+          return null;
+        }
+        break;
+      case '/wallet':
+        if (process.env.NEXT_PUBLIC_SHINERIUM_ENABLED !== 'true' || !process.env.NEXT_PUBLIC_SHINERIUM_WALLET_URL) {
           return null;
         }
         break;
