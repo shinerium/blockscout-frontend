@@ -83,10 +83,19 @@ const RpcShinerium = () => {
           <>
             <VStack alignItems="stretch" gap={ 2 }>
               { feature.bootnodes.map((enode) => (
-                <Flex key={ enode } columnGap={ 2 } alignItems="flex-start" minW={ 0 }>
-                  <Box flexShrink={ 0 } minW="180px" color="text.secondary">{ getEnodeHost(enode) }</Box>
-                  <Code bgColor="transparent" p={ 0 } textStyle="sm" wordBreak="break-all" minW={ 0 }>{ enode }</Code>
-                  <CopyToClipboard text={ enode } ml={ 0 }/>
+                <Flex
+                  key={ enode }
+                  flexDir={{ base: 'column', lg: 'row' }}
+                  columnGap={ 2 }
+                  rowGap={ 1 }
+                  alignItems={{ base: 'stretch', lg: 'flex-start' }}
+                  minW={ 0 }
+                >
+                  <Box flexShrink={ 0 } minW={{ lg: '180px' }} color="text.secondary">{ getEnodeHost(enode) }</Box>
+                  <Flex columnGap={ 2 } alignItems="flex-start" minW={ 0 }>
+                    <Code bgColor="transparent" p={ 0 } textStyle="sm" wordBreak="break-all" minW={ 0 }>{ enode }</Code>
+                    <CopyToClipboard text={ enode } ml={ 0 }/>
+                  </Flex>
                 </Flex>
               )) }
             </VStack>
