@@ -12,7 +12,7 @@ interface Props {
   readonly isLoading: boolean;
 }
 
-const NodeSyncShineriumSnippet = ({ code, isLoading }: Props) => {
+const ShineriumCodeSnippet = ({ code, isLoading }: Props) => {
   return (
     <Skeleton loading={ isLoading } w="100%">
       <Flex
@@ -31,4 +31,4 @@ const NodeSyncShineriumSnippet = ({ code, isLoading }: Props) => {
   );
 };
 
-export default React.memo(NodeSyncShineriumSnippet);
+export default React.memo(ShineriumCodeSnippet);

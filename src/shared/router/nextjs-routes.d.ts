@@ -76,6 +76,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/name-services/clusters/[name]", { "name": string }>
     | DynamicRoute<"/name-services/domains/[name]", { "name": string }>
     | StaticRoute<"/node-sync">
+    | StaticRoute<"/nodes">
     | DynamicRoute<"/op/[hash]", { "hash": string }>
     | DynamicRoute<"/operation/[id]", { "id": string }>
     | StaticRoute<"/operations">
@@ -84,6 +85,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/pools">
     | DynamicRoute<"/pools/[hash]", { "hash": string }>
     | StaticRoute<"/public-tags/submit">
+    | StaticRoute<"/rpc">
     | StaticRoute<"/search-results">
     | StaticRoute<"/sprite">
     | StaticRoute<"/stats">
@@ -101,6 +103,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/validators/[id]", { "id": string }>
     | StaticRoute<"/verified-contracts">
     | StaticRoute<"/visualize/sol2uml">
+    | StaticRoute<"/wallet">
     | StaticRoute<"/withdrawals">;
 
   interface StaticRoute<Pathname> {
