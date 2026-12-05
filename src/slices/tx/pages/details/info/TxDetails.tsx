@@ -57,13 +57,13 @@ import GasPriceValue from 'src/shared/values/entity/GasPriceValue';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import Utilization from 'src/shared/values/utilization/Utilization';
 
-import { Badge } from 'src/toolkit/chakra/badge';
 import { CollapsibleDetails } from 'src/toolkit/chakra/collapsible';
 import { Link } from 'src/toolkit/chakra/link';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
 import TxDetailsBurntFees from './parts/TxDetailsBurntFees';
 import TxDetailsFeePerGas from './parts/TxDetailsFeePerGas';
+import TxDetailsFrom from './parts/TxDetailsFrom';
 import TxDetailsGasPrice from './parts/TxDetailsGasPrice';
 import TxDetailsGasUsage from './parts/TxDetailsGasUsage';
 import TxDetailsOther from './parts/TxDetailsOther';
@@ -100,12 +100,6 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
   if (!data) {
     return null;
   }
-
-  const addressFromTags = [
-    ...data.from.private_tags || [],
-    ...data.from.public_tags || [],
-    ...data.from.watchlist_names || [],
-  ].map((tag) => <Badge key={ tag.label }>{ tag.display_name }</Badge>);
 
   const hasInterop = rollupFeature.isEnabled && rollupFeature.interopEnabled && data.op_interop_messages && data.op_interop_messages.length > 0;
 
@@ -316,24 +310,7 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
       { !noTxActions && <TxDetailsActions hash={ data.hash } isTxDataLoading={ isLoading }/> }
 
-      <DetailedInfo.ItemLabel
-        hint="Address (external or contract) sending the transaction"
-        isLoading={ isLoading }
-      >
-        From
-      </DetailedInfo.ItemLabel>
-      <DetailedInfo.ItemValue columnGap={ 3 }>
-        <AddressEntity
-          address={ data.from }
-          isLoading={ isLoading }
-        />
-        { data.from.name && <Text>{ data.from.name }</Text> }
-        { addressFromTags.length > 0 && (
-          <Flex columnGap={ 3 }>
-            { addressFromTags }
-          </Flex>
-        ) }
-      </DetailedInfo.ItemValue>
+      <TxDetailsFrom address={ data.from } isLoading={ isLoading }/>
 
       <TxDetailsTo
         data={ data }
