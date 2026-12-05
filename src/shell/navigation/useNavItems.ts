@@ -5,7 +5,7 @@ import React from 'react';
 
 import type { NavItemInternal, NavItem, NavGroupItem } from './types';
 
-import { getNodesNavItem, getWalletNavItem } from 'src/features/chain-variants/shinerium/utils/nav-items';
+import { getNodesNavItem, getVerifyContractNavIcon, getWalletNavItem } from 'src/features/chain-variants/shinerium/utils/nav-items';
 import { getWithdrawalsNaming } from 'src/features/chain-variants/shinerium/utils/withdrawals-naming';
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
@@ -236,7 +236,7 @@ export default function useNavItems(): ReturnType {
         config.features.beaconChain.isEnabled && {
           text: getWithdrawalsNaming().title,
           nextRoute: { pathname: '/withdrawals' as const },
-          icon: 'navigation/withdrawals',
+          icon: getWithdrawalsNaming().navIcon,
           isActive: pathname === '/withdrawals',
         },
       ].filter(Boolean);
@@ -351,6 +351,7 @@ export default function useNavItems(): ReturnType {
       } : {
         text: 'Verify contract',
         nextRoute: { pathname: '/contract-verification' as const },
+        icon: getVerifyContractNavIcon(),
         isActive: pathname.startsWith('/contract-verification'),
       },
       getFeaturePayload(config.features.addressMetadata)?.isTagSubmitionEnabled && {

@@ -17,6 +17,7 @@ describe('getWithdrawalsNaming', () => {
         processed: 'paid',
         moved: 'issued',
         blockHint: 'The number of rewards the carrier pays for the epoch it ends',
+        navIcon: 'navigation/rewards',
       });
     });
   });
@@ -25,7 +26,12 @@ describe('getWithdrawalsNaming', () => {
     await withEnvs(ENVS_MAP.beaconChain, async() => {
       const { getWithdrawalsNaming } = await import('./withdrawals-naming');
 
-      expect(getWithdrawalsNaming()).toMatchObject({ title: 'Withdrawals', plural: 'withdrawals', moved: 'withdrawn' });
+      expect(getWithdrawalsNaming()).toMatchObject({
+        title: 'Withdrawals',
+        plural: 'withdrawals',
+        moved: 'withdrawn',
+        navIcon: 'navigation/withdrawals',
+      });
     });
   });
 });

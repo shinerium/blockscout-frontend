@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import config from 'src/config';
+import type { IconName } from 'src/sprite/SpriteIcon';
 
 export interface WithdrawalsNaming {
   readonly title: string;
@@ -9,6 +10,7 @@ export interface WithdrawalsNaming {
   readonly processed: string;
   readonly moved: string;
   readonly blockHint: string;
+  readonly navIcon: IconName;
 }
 
 const REWARDS: WithdrawalsNaming = {
@@ -18,6 +20,7 @@ const REWARDS: WithdrawalsNaming = {
   processed: 'paid',
   moved: 'issued',
   blockHint: 'The number of rewards the carrier pays for the epoch it ends',
+  navIcon: 'navigation/rewards',
 };
 
 const WITHDRAWALS: WithdrawalsNaming = {
@@ -27,6 +30,7 @@ const WITHDRAWALS: WithdrawalsNaming = {
   processed: 'processed',
   moved: 'withdrawn',
   blockHint: 'The number of beacon withdrawals in the block',
+  navIcon: 'navigation/withdrawals',
 };
 
 export const getWithdrawalsNaming = (): WithdrawalsNaming => (config.features.shinerium.isEnabled ? REWARDS : WITHDRAWALS);
