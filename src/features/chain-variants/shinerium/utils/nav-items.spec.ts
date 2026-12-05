@@ -41,11 +41,11 @@ describe('getNodesNavItem', () => {
 
       const item = getNodesNavItem('/node-sync');
 
-      expect(item).toMatchObject({ text: 'Nodes', icon: 'navigation/node_sync', isActive: true });
+      expect(item).toMatchObject({ text: 'Nodes', icon: 'navigation/nodes', isActive: true });
       expect(item?.subItems).toEqual([
-        { text: 'Shine nodes', nextRoute: { pathname: '/nodes' }, isActive: false },
-        { text: 'Node sync', nextRoute: { pathname: '/node-sync' }, isActive: true },
-        { text: 'RPC and bootnodes', nextRoute: { pathname: '/rpc' }, isActive: false },
+        { text: 'Shine nodes', nextRoute: { pathname: '/nodes' }, icon: 'navigation/shine_node', isActive: false },
+        { text: 'Node sync', nextRoute: { pathname: '/node-sync' }, icon: 'navigation/node_sync', isActive: true },
+        { text: 'RPC and bootnodes', nextRoute: { pathname: '/rpc' }, icon: 'navigation/rpc_bootnodes', isActive: false },
       ]);
       expect(getNodesNavItem('/rpc')).toMatchObject({ isActive: true });
       expect(getNodesNavItem('/blocks')).toMatchObject({ isActive: false });
@@ -58,6 +58,24 @@ describe('getNodesNavItem', () => {
 
       expect(getNodesNavItem('/nodes')).toBeNull();
       expect(getWalletNavItem('/wallet')).toBeNull();
+    });
+  });
+});
+
+describe('getVerifyContractNavIcon', () => {
+  it('gives Verify contract the brand\'s icon on a Shinerium chain', async() => {
+    await withEnvs(ENVS_MAP.shinerium, async() => {
+      const { getVerifyContractNavIcon } = await import('./nav-items');
+
+      expect(getVerifyContractNavIcon()).toBe('navigation/verify_contract');
+    });
+  });
+
+  it('leaves Verify contract without an icon on any other chain', async() => {
+    await withEnvs(ENVS_MAP.beaconChain, async() => {
+      const { getVerifyContractNavIcon } = await import('./nav-items');
+
+      expect(getVerifyContractNavIcon()).toBeUndefined();
     });
   });
 });

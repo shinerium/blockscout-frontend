@@ -5,6 +5,7 @@ import type { Route } from 'nextjs-routes';
 import type { NavGroupItem, NavItem } from 'src/shell/navigation/types';
 
 import config from 'src/config';
+import type { IconName } from 'src/sprite/SpriteIcon';
 
 export function getWalletNavItem(pathname: Route['pathname']): NavItem | null {
   const feature = config.features.shinerium;
@@ -28,24 +29,31 @@ export function getNodesNavItem(pathname: Route['pathname']): NavGroupItem | nul
 
   return {
     text: 'Nodes',
-    icon: 'navigation/node_sync',
+    icon: 'navigation/nodes',
     isActive: pathname === '/nodes' || pathname === '/node-sync' || pathname === '/rpc',
     subItems: [
       {
         text: 'Shine nodes',
         nextRoute: { pathname: '/nodes' },
+        icon: 'navigation/shine_node',
         isActive: pathname === '/nodes',
       },
       {
         text: 'Node sync',
         nextRoute: { pathname: '/node-sync' },
+        icon: 'navigation/node_sync',
         isActive: pathname === '/node-sync',
       },
       {
         text: 'RPC and bootnodes',
         nextRoute: { pathname: '/rpc' },
+        icon: 'navigation/rpc_bootnodes',
         isActive: pathname === '/rpc',
       },
     ],
   };
+}
+
+export function getVerifyContractNavIcon(): IconName | undefined {
+  return config.features.shinerium.isEnabled ? 'navigation/verify_contract' : undefined;
 }
