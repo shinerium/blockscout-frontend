@@ -30,7 +30,7 @@ const NodeSyncShinerium = () => {
 
   return (
     <>
-      <PageTitle title="Node sync"/>
+      <PageTitle title="Sync checkpoint"/>
       <Box mb={ 6 } maxW="900px">
         A node starts from its own last final block. One that joins the network, or comes back after more than 7 days,
         needs a recent one instead: a checkpoint, which it takes on trust and then checks every block against.

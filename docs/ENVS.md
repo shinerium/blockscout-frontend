@@ -822,14 +822,14 @@ This feature allows users to view tokens that have been bridged from other EVM c
 
 #### Shinerium
 
-Shows an account's post-quantum key and vesting on the address page, and names the beacon chain's withdrawals rewards. Adds the Node sync, Shine nodes and RPC and bootnodes pages, and the Wallet page when a wallet is set. Needs a backend of the `shinerium` chain type.
+Shows an account's post-quantum key and vesting on the address page, and names the beacon chain's withdrawals rewards. Adds the Sync checkpoint, Shine releases and RPC and bootnodes pages, and the Wallet page when a wallet is set. Needs a backend of the `shinerium` chain type.
 
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_SHINERIUM_ENABLED | `boolean` | Indicates that it is a Shinerium chain. | Required | - | `true` | upcoming |
 | NEXT_PUBLIC_SHINERIUM_WALLET_URL | `string` | The network's official ShineKey web wallet, for the Wallet page. | - | - | `https://wallet.testnet.shinerium.org` | upcoming |
 | NEXT_PUBLIC_SHINERIUM_WALLET_RELEASE | `{ version: string; date: string; sha256sums_hash: string; keys: Array<{ name: string; fingerprint: string }> }` | The facts of ShineKey's release in force, shown on the Wallet page. | - | - | `{'version':'1.0.0','date':'2026-12-15','sha256sums_hash':'9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08','keys':[{'name':'A','fingerprint':'SHA256:s/Cc/uiR7Pni9y5NL9kPXRJSJh6wAMZygpDR0cRIu3E'}]}` | upcoming |
-| NEXT_PUBLIC_SHINERIUM_NODE_RELEASE | `{ version: string; sequence: number; released: string; update_url: string; signature_namespace: string; keys: Array<{ name: string; fingerprint: string }> }` | The node software's latest release, shown on the Shine nodes page. | - | - | `{'version':'0.2.6-a0cc94a0','sequence':3,'released':'2026-11-29T22:18:03Z','update_url':'https://get.shinerium.org/shine','signature_namespace':'node-release-testnet@shinerium.org','keys':[{'name':'A','fingerprint':'SHA256:s/Cc/uiR7Pni9y5NL9kPXRJSJh6wAMZygpDR0cRIu3E'}]}` | upcoming |
+| NEXT_PUBLIC_SHINERIUM_NODE_RELEASE | `{ version: string; sequence: number; released: string; update_url: string; signature_namespace: string; keys: Array<{ name: string; fingerprint: string }> }` | The node software's latest release, shown on the Shine releases page. | - | - | `{'version':'0.2.6-a0cc94a0','sequence':3,'released':'2026-11-29T22:18:03Z','update_url':'https://get.shinerium.org/shine','signature_namespace':'node-release-testnet@shinerium.org','keys':[{'name':'A','fingerprint':'SHA256:s/Cc/uiR7Pni9y5NL9kPXRJSJh6wAMZygpDR0cRIu3E'}]}` | upcoming |
 | NEXT_PUBLIC_SHINERIUM_RPC_WS_URL | `string` | The public RPC's WebSocket address, shown on the RPC and bootnodes page. | - | - | `wss://rpc.testnet.shinerium.org` | upcoming |
 | NEXT_PUBLIC_SHINERIUM_BOOTNODES | `Array<string>` | The network's bootnodes as enode URLs, shown on the RPC and bootnodes page. | - | - | `['enode://fdeabf73c9ff9e1696a839ec5165b0cb932aa9b094a90f623838ec4a216aeeb35c8a1688838b8109f7c124927c4553fa11b5a621bba70fb8c309a0bab3b6ee2b@boot01.shinerium.org:15019']` | upcoming |
 

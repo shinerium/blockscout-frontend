@@ -33,13 +33,13 @@ export function getNodesNavItem(pathname: Route['pathname']): NavGroupItem | nul
     isActive: pathname === '/nodes' || pathname === '/node-sync' || pathname === '/rpc',
     subItems: [
       {
-        text: 'Shine nodes',
+        text: 'Shine releases',
         nextRoute: { pathname: '/nodes' },
         icon: 'navigation/shine_node',
         isActive: pathname === '/nodes',
       },
       {
-        text: 'Node sync',
+        text: 'Sync checkpoint',
         nextRoute: { pathname: '/node-sync' },
         icon: 'navigation/node_sync',
         isActive: pathname === '/node-sync',

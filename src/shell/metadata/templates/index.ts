@@ -566,7 +566,7 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
   '/node-sync': {
     metadata: {
       title: {
-        'default': '%chain_name% node sync checkpoint',
+        'default': '%chain_name% sync checkpoint',
       },
       description: {
         'default': 'The latest %chain_name% sync checkpoint for a node that joins the network or comes back after more than a week.',
@@ -577,7 +577,7 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
   '/nodes': {
     metadata: {
       title: {
-        'default': '%chain_name% nodes: the latest Shine release',
+        'default': '%chain_name% Shine releases',
       },
       description: {
         'default': 'The latest release of Shine, the %chain_name% node software, its release keys, and how to install and update a node.',

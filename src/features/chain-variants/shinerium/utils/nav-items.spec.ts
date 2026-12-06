@@ -43,8 +43,8 @@ describe('getNodesNavItem', () => {
 
       expect(item).toMatchObject({ text: 'Nodes', icon: 'navigation/nodes', isActive: true });
       expect(item?.subItems).toEqual([
-        { text: 'Shine nodes', nextRoute: { pathname: '/nodes' }, icon: 'navigation/shine_node', isActive: false },
-        { text: 'Node sync', nextRoute: { pathname: '/node-sync' }, icon: 'navigation/node_sync', isActive: true },
+        { text: 'Shine releases', nextRoute: { pathname: '/nodes' }, icon: 'navigation/shine_node', isActive: false },
+        { text: 'Sync checkpoint', nextRoute: { pathname: '/node-sync' }, icon: 'navigation/node_sync', isActive: true },
         { text: 'RPC and bootnodes', nextRoute: { pathname: '/rpc' }, icon: 'navigation/rpc_bootnodes', isActive: false },
       ]);
       expect(getNodesNavItem('/rpc')).toMatchObject({ isActive: true });

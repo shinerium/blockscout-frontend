@@ -27,7 +27,7 @@ const NodesShinerium = () => {
 
   return (
     <>
-      <PageTitle title="Shine nodes"/>
+      <PageTitle title="Shine releases"/>
       <VStack alignItems="stretch" gap={ 3 } maxW="1000px">
         <Box maxW="900px">
           Shine is the node software of Shinerium. One release runs every kind of node: the profile in{ ' ' }
@@ -64,7 +64,7 @@ const NodesShinerium = () => {
         <Heading level="3" mt={ 6 }>Joining the network</Heading>
         <Box>
           A node that joins a running network, or comes back after more than 7 days, needs a recent checkpoint:{ ' ' }
-          <Link href={ route({ pathname: '/node-sync' }) }>Node sync</Link>. The public RPC and the bootnodes:{ ' ' }
+          <Link href={ route({ pathname: '/node-sync' }) }>Sync checkpoint</Link>. The public RPC and the bootnodes:{ ' ' }
           <Link href={ route({ pathname: '/rpc' }) }>RPC and bootnodes</Link>.
         </Box>
       </VStack>
