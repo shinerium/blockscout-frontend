@@ -9,6 +9,7 @@ import { SHINERIUM_THROUGHPUT } from 'src/features/chain-variants/shinerium/stub
 import { getThroughputFigure } from 'src/features/chain-variants/shinerium/utils/throughput';
 
 import SpriteIcon from 'src/sprite/SpriteIcon';
+
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 import { SECOND } from 'src/toolkit/utils/consts';

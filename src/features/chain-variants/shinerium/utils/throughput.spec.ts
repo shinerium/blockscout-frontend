@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { describe, it, expect } from 'vitest';
-
 import type { ShineriumThroughput } from 'src/features/chain-variants/shinerium/types/api';
+
+import { describe, it, expect } from 'vitest';
 
 import { formatTps, getThroughputFigure } from './throughput';
 
