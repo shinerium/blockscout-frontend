@@ -25,11 +25,15 @@ export function formatTps(transactions: number, seconds: number, locale: Intl.Lo
   return Math.round(tps).toLocaleString(locale);
 }
 
+function countOf(count: number, noun: string, locale: Intl.LocalesArgument): string {
+  return `${ count.toLocaleString(locale) } ${ count === 1 ? noun : `${ noun }s` }`;
+}
+
 function getMinuteBlocksLine(minute: ShineriumThroughputWindow, locale: Intl.LocalesArgument): ReadonlyArray<string> {
   if (minute.blocks === 0) {
     return [];
   }
-  return [ `${ minute.blocks.toLocaleString(locale) } ${ minute.blocks === 1 ? 'block' : 'blocks' } in that minute.` ];
+  return [ `${ countOf(minute.blocks, 'block', locale) } in that minute.` ];
 }
 
 function getTenSecondsLine(tenSeconds: ShineriumThroughputWindow, locale: Intl.LocalesArgument): string {
@@ -56,8 +60,8 @@ export function getThroughputFigure(data: ShineriumThroughput | undefined, local
   return {
     value: formatTps(minute.transactions, minute.seconds, locale),
     hint: [
-      `Transactions per second over the last minute: ${ minute.transactions.toLocaleString(locale) } ` +
-        `in ${ minute.blocks.toLocaleString(locale) } ${ minute.blocks === 1 ? 'block' : 'blocks' }.`,
+      'Transactions per second, averaged over the last minute.',
+      `That minute had ${ countOf(minute.transactions, 'transaction', locale) } in ${ countOf(minute.blocks, 'block', locale) }.`,
       getTenSecondsLine(tenSeconds, locale),
     ],
   };

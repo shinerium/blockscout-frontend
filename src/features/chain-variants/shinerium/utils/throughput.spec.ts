@@ -40,15 +40,22 @@ describe('getThroughputFigure', () => {
     expect(getThroughputFigure(THROUGHPUT, 'en-US')).toEqual({
       value: '14',
       hint: [
-        'Transactions per second over the last minute: 852 in 120 blocks.',
+        'Transactions per second, averaged over the last minute.',
+        'That minute had 852 transactions in 120 blocks.',
         'Last 10 seconds: 28 TPS.',
       ],
     });
   });
 
+  it('counts one transaction and one block in the singular', () => {
+    const figure = getThroughputFigure({ ...THROUGHPUT, minute: { seconds: 60, blocks: 1, transactions: 1, tps: 0.02 } }, 'en-US');
+    expect(figure.value).toBe('<0.1');
+    expect(figure.hint[1]).toBe('That minute had 1 transaction in 1 block.');
+  });
+
   it('says when the last ten seconds had no transactions', () => {
     const figure = getThroughputFigure({ ...THROUGHPUT, ten_seconds: { seconds: 10, blocks: 25, transactions: 0, tps: 0 } }, 'en-US');
-    expect(figure.hint[1]).toBe('Last 10 seconds: no transactions.');
+    expect(figure.hint[2]).toBe('Last 10 seconds: no transactions.');
   });
 
   it('shows a dash for a minute without transactions, and the blocks that kept coming', () => {
