@@ -8,6 +8,7 @@ import type {
   ShineriumEpochDetailed,
   ShineriumEpochProgress,
   ShineriumMetadata,
+  ShineriumThroughput,
   ShineriumValidator,
   ShineriumValidatorDetailed,
   ShineriumValidatorEpoch,
@@ -82,6 +83,14 @@ export const SHINERIUM_EPOCH_PROGRESS: ShineriumEpochProgress = {
   seconds: 95,
   max_seconds: 600,
   progress: 0.3965,
+};
+
+export const SHINERIUM_THROUGHPUT: ShineriumThroughput = {
+  block_number: 171300,
+  block_timestamp: '2026-11-22T19:52:48.000000Z',
+  is_stale: false,
+  minute: { seconds: 60, blocks: 138, transactions: 447, tps: 7.45 },
+  ten_seconds: { seconds: 10, blocks: 23, transactions: 60, tps: 6 },
 };
 
 export const SHINERIUM_EPOCH_DETAILED: ShineriumEpochDetailed = {
