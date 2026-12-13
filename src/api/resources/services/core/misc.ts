@@ -15,6 +15,7 @@ import type {
   ShineriumEpochProgress,
   ShineriumEpochsResponse,
   ShineriumMetadata,
+  ShineriumThroughput,
   ShineriumValidatorDetailed,
   ShineriumValidatorEpochsResponse,
   ShineriumValidatorsResponse,
@@ -192,6 +193,9 @@ export const CORE_API_MISC_RESOURCES = {
   shinerium_checkpoint: {
     path: '/api/v2/shinerium/checkpoint',
   },
+  shinerium_throughput: {
+    path: '/api/v2/shinerium/throughput',
+  },
   shinerium_epoch: {
     path: '/api/v2/shinerium/epochs/:number',
     pathParams: [ 'number' as const ],
@@ -351,6 +355,7 @@ R extends 'core:epochs_celo' ? paths['/api/v2/celo/epochs']['get'] :
 R extends 'core:shinerium_epochs' ? ShineriumEpochsResponse :
 R extends 'core:shinerium_epoch_progress' ? ShineriumEpochProgress :
 R extends 'core:shinerium_checkpoint' ? ShineriumCheckpoint :
+R extends 'core:shinerium_throughput' ? ShineriumThroughput :
 R extends 'core:shinerium_epoch' ? ShineriumEpochDetailed :
 R extends 'core:shinerium_validators' ? ShineriumValidatorsResponse :
 R extends 'core:shinerium_validator' ? ShineriumValidatorDetailed :

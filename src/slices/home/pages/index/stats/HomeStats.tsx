@@ -14,6 +14,7 @@ import HomeStatsGasTracker from './widgets/HomeStatsGasTracker';
 import HomeStatsLatestBatch from './widgets/HomeStatsLatestBatch';
 import HomeStatsLatestBlock from './widgets/HomeStatsLatestBlock';
 import HomeStatsLatestL1StateBatch from './widgets/HomeStatsLatestL1StateBatch';
+import HomeStatsShineriumBlockTime from './widgets/HomeStatsShineriumBlockTime';
 import HomeStatsShineriumEpoch from './widgets/HomeStatsShineriumEpoch';
 import HomeStatsTotalAddresses from './widgets/HomeStatsTotalAddresses';
 import HomeStatsTotalOperationalTxs from './widgets/HomeStatsTotalOperationalTxs';
@@ -39,7 +40,7 @@ const HomeStats = () => {
       },
       {
         id: 'average_block_time' as const,
-        component: <HomeStatsAverageBlockTime/>,
+        component: shineriumFeature.isEnabled ? <HomeStatsShineriumBlockTime/> : <HomeStatsAverageBlockTime/>,
       },
       {
         id: 'total_txs' as const,

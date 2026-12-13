@@ -131,6 +131,21 @@ export interface ShineriumCheckpoint {
   readonly genesis_hash: string | null;
 }
 
+export interface ShineriumThroughputWindow {
+  readonly seconds: number;
+  readonly blocks: number;
+  readonly transactions: number;
+  readonly tps: number;
+}
+
+export interface ShineriumThroughput {
+  readonly block_number: number;
+  readonly block_timestamp: string;
+  readonly is_stale: boolean;
+  readonly minute: ShineriumThroughputWindow;
+  readonly ten_seconds: ShineriumThroughputWindow;
+}
+
 export interface ShineriumEpochProgress {
   readonly number: number;
   readonly started_at: string;
