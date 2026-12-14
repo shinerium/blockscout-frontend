@@ -9,7 +9,11 @@ import useApiQuery from 'src/api/hooks/useApiQuery';
 import ShineriumValidatorEntity from 'src/features/chain-variants/shinerium/components/ShineriumValidatorEntity';
 import { SHINERIUM_BLOCK_CONSENSUS } from 'src/features/chain-variants/shinerium/stubs';
 
+import config from 'src/config';
+
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
+
+const feature = config.features.shinerium;
 
 interface Props extends StackProps {
   readonly height: number;
@@ -20,13 +24,13 @@ const BlockShineriumProposerSeat = ({ height, isLoading, ...rest }: Props) => {
   const query = useApiQuery('core:shinerium_block_consensus', {
     pathParams: { height_or_hash: String(height) },
     queryOptions: {
-      enabled: !isLoading,
+      enabled: feature.isEnabled && !isLoading,
       placeholderData: SHINERIUM_BLOCK_CONSENSUS,
     },
   });
 
   const proposer = query.data?.proposer;
-  if (query.isError || !proposer) {
+  if (!feature.isEnabled || query.isError || !proposer) {
     return null;
   }
 

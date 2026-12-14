@@ -210,9 +210,7 @@ const BlockPageContent = () => {
           <chakra.span flexShrink={ 0 }>
             { capitalize(getChainValidatorTitle()) }
           </chakra.span>
-          { chainConfig.features.shinerium.isEnabled && (
-            <BlockShineriumProposerSeat height={ blockQuery.data.height } isLoading={ blockQuery.isPlaceholderData }/>
-          ) }
+          <BlockShineriumProposerSeat height={ blockQuery.data.height } isLoading={ blockQuery.isPlaceholderData }/>
           <AddressEntity address={ blockQuery.data.miner }/>
         </Skeleton>
       ) }

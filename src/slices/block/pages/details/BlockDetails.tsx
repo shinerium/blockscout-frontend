@@ -349,7 +349,7 @@ const BlockDetails = ({ query }: Props) => {
             { capitalize(validatorTitle) }
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue>
-            { shineriumFeature.isEnabled && <BlockShineriumProposerSeat height={ data.height } isLoading={ isPlaceholderData } mr={ 2 }/> }
+            <BlockShineriumProposerSeat height={ data.height } isLoading={ isPlaceholderData } mr={ 2 }/>
             <AddressEntity
               address={ data.miner }
               isLoading={ isPlaceholderData }
