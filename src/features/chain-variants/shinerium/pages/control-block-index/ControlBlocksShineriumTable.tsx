@@ -31,11 +31,11 @@ const ControlBlocksShineriumTable = ({ data, isLoading, top, resetKey }: Props) 
     <TableRoot minW="800px">
       <TableHeaderSticky top={ top }>
         <TableRow>
-          <TableColumnHeader width="24%">Control block<Hint label={ NUMBER_HINT } ml={ 1 }/></TableColumnHeader>
-          <TableColumnHeader width="18%">Carrier block<Hint label={ CARRIER_HINT } ml={ 1 }/></TableColumnHeader>
-          <TableColumnHeader width="12%" isNumeric>Committee<Hint label={ COMMITTEE_HINT } ml={ 1 }/></TableColumnHeader>
-          <TableColumnHeader width="14%" isNumeric>Joined / left<Hint label={ CHANGES_HINT } ml={ 1 }/></TableColumnHeader>
-          <TableColumnHeader width="32%">Hash</TableColumnHeader>
+          <TableColumnHeader width="20%">Control block<Hint label={ NUMBER_HINT } ml={ 1 }/></TableColumnHeader>
+          <TableColumnHeader width="16%">Carrier block<Hint label={ CARRIER_HINT } ml={ 1 }/></TableColumnHeader>
+          <TableColumnHeader width="36%">Hash</TableColumnHeader>
+          <TableColumnHeader width="13%" isNumeric>Committee<Hint label={ COMMITTEE_HINT } ml={ 1 }/></TableColumnHeader>
+          <TableColumnHeader width="15%" isNumeric>Joined / left<Hint label={ CHANGES_HINT } ml={ 1 }/></TableColumnHeader>
         </TableRow>
       </TableHeaderSticky>
       <TableBody>

@@ -36,19 +36,19 @@ const ControlBlocksShineriumTableItem = ({ item, isLoading }: Props) => {
           <Skeleton loading={ isLoading } color="text.secondary">Genesis</Skeleton> :
           <BlockEntity number={ item.carrier_block_number } noIcon isLoading={ isLoading }/> }
       </TableCell>
+      <TableCell verticalAlign="middle">
+        <HStack gap={ 1 } minW={ 0 }>
+          <Box overflow="hidden" whiteSpace="nowrap" color="text.secondary">
+            <Truncate value={ item.hash } loading={ isLoading }/>
+          </Box>
+          <CopyToClipboard text={ item.hash } isLoading={ isLoading }/>
+        </HStack>
+      </TableCell>
       <TableCell verticalAlign="middle" isNumeric>
         <Skeleton loading={ isLoading } display="inline-block">{ item.committee_size }</Skeleton>
       </TableCell>
       <TableCell verticalAlign="middle" isNumeric>
         <Skeleton loading={ isLoading } display="inline-block">{ formatCommitteeChanges(item.ended_epoch) }</Skeleton>
-      </TableCell>
-      <TableCell verticalAlign="middle">
-        <HStack gap={ 1 } maxW="100%">
-          <Box overflow="hidden" color="text.secondary">
-            <Truncate value={ item.hash } loading={ isLoading }/>
-          </Box>
-          <CopyToClipboard text={ item.hash } isLoading={ isLoading }/>
-        </HStack>
       </TableCell>
     </TableRow>
   );

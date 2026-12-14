@@ -53,9 +53,9 @@ const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
   return (
     <>
       <DetailedInfo.ItemDivider/>
-      <GridItem colSpan={{ base: undefined, lg: 2 }}>
+      <GridItem colSpan={{ base: undefined, lg: 2 }} mt={{ base: 4, lg: 0 }}>
         <Skeleton loading={ isLoading } w="fit-content">
-          <Heading level="3">Consensus</Heading>
+          <Heading level="3" textStyle={{ base: 'heading.sm', lg: 'heading.md' }}>Consensus</Heading>
         </Skeleton>
       </GridItem>
 
