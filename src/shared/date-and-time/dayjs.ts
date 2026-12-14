@@ -10,7 +10,7 @@ import updateLocale from 'dayjs/plugin/updateLocale';
 import utc from 'dayjs/plugin/utc';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
 
-import { nbsp } from 'src/toolkit/utils/htmlEntities';
+import { HOUR, MINUTE } from 'src/toolkit/utils/consts';
 
 const relativeTimeConfig = {
   thresholds: [
@@ -41,7 +41,6 @@ dayjs.extend(utc);
 
 dayjs.updateLocale('en', {
   formats: {
-    llll: `MMM DD YYYY HH:mm:ss (Z${ nbsp }UTC)`,
     lll: 'MMM D, YYYY H:mm',
   },
   relativeTime: {
@@ -71,4 +70,24 @@ export default dayjs;
 export const FORMATS = {
   // the "lll" format with seconds
   lll_s: 'MMM D, YYYY H:mm:ss',
+};
+
+const MINUTES_IN_HOUR = HOUR / MINUTE;
+
+export const formatUtcOffset = (offsetMinutes: number): string => {
+  if (offsetMinutes === 0) {
+    return 'UTC';
+  }
+
+  const sign = offsetMinutes > 0 ? '+' : '-';
+  const absoluteMinutes = Math.abs(offsetMinutes);
+  const hours = Math.floor(absoluteMinutes / MINUTES_IN_HOUR);
+  const minutes = absoluteMinutes % MINUTES_IN_HOUR;
+  const minutesText = minutes === 0 ? '' : `:${ String(minutes).padStart(2, '0') }`;
+
+  return `UTC${ sign }${ hours }${ minutesText }`;
+};
+
+export const formatWithUtcOffset = (date: dayjs.Dayjs): string => {
+  return date.format(`MMM DD YYYY HH:mm:ss [(${ formatUtcOffset(date.utcOffset()) })]`);
 };

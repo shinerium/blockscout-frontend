@@ -12,6 +12,8 @@ import BlocksContent from 'src/slices/block/pages/index/BlocksContent';
 import BlocksTabSlot from 'src/slices/block/pages/index/BlocksTabSlot';
 import { BLOCK_ITEM } from 'src/slices/block/stubs/list';
 
+import ControlBlocksShinerium from 'src/features/chain-variants/shinerium/pages/control-block-index/ControlBlocksShinerium';
+import useControlBlocksShineriumQuery from 'src/features/chain-variants/shinerium/pages/control-block-index/useControlBlocksShineriumQuery';
 import Flashblocks from 'src/features/flashblocks/pages/index/Flashblocks';
 
 import config from 'src/config';
@@ -23,6 +25,7 @@ import getQueryParamString from 'src/shared/router/get-query-param-string';
 import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
 
 const flashblocksFeature = config.features.flashblocks;
+const hasForks = !config.features.shinerium.isEnabled;
 
 const TAB_LIST_PROPS = {
   marginBottom: 0,
@@ -51,7 +54,7 @@ const BlocksPageContent = () => {
     resourceName: 'core:blocks',
     queryParams: { type: 'reorg' },
     options: {
-      enabled: tab === 'reorgs',
+      enabled: hasForks && tab === 'reorgs',
       placeholderData: generateListStub<'core:blocks'>(BLOCK_ITEM, 50, { next_page_params: {
         block_number: 8988686,
         items_count: 50,
@@ -62,13 +65,15 @@ const BlocksPageContent = () => {
     resourceName: 'core:blocks',
     queryParams: { type: 'uncle' },
     options: {
-      enabled: tab === 'uncles',
+      enabled: hasForks && tab === 'uncles',
       placeholderData: generateListStub<'core:blocks'>(BLOCK_ITEM, 50, { next_page_params: {
         block_number: 8988686,
         items_count: 50,
       } }),
     },
   });
+
+  const controlBlocksQuery = useControlBlocksShineriumQuery(tab === 'control_blocks');
 
   const isFlashblocksTab = flashblocksFeature.isEnabled && flashblocksFeature.tabIds.some((id) => id === tab);
 
@@ -79,6 +84,9 @@ const BlocksPageContent = () => {
     if (tab === 'uncles') {
       return unclesQuery.pagination;
     }
+    if (tab === 'control_blocks') {
+      return controlBlocksQuery.pagination;
+    }
     if (isFlashblocksTab) {
       return null;
     }
@@ -86,10 +94,11 @@ const BlocksPageContent = () => {
   })();
 
   const tabs: Array<TabItemRegular> = [
-    { id: 'blocks', title: 'All', component: <BlocksContent type="block" query={ blocksQuery }/> },
+    { id: 'blocks', title: hasForks ? 'All' : 'All blocks', component: <BlocksContent type="block" query={ blocksQuery }/> },
     flashblocksFeature.isEnabled && { id: flashblocksFeature.tabIds, title: upperFirst(flashblocksFeature.name) + 's', component: <Flashblocks/> },
-    { id: 'reorgs', title: 'Forked', component: <BlocksContent type="reorg" query={ reorgsQuery }/> },
-    { id: 'uncles', title: 'Uncles', component: <BlocksContent type="uncle" query={ unclesQuery }/> },
+    config.features.shinerium.isEnabled && { id: 'control_blocks', title: 'Control blocks', component: <ControlBlocksShinerium query={ controlBlocksQuery }/> },
+    hasForks && { id: 'reorgs', title: 'Forked', component: <BlocksContent type="reorg" query={ reorgsQuery }/> },
+    hasForks && { id: 'uncles', title: 'Uncles', component: <BlocksContent type="uncle" query={ unclesQuery }/> },
   ].filter(Boolean);
 
   return (

@@ -15,6 +15,9 @@ const verificationType: NetworkVerificationType = (() => {
   if (rollupType === 'arbitrum') {
     return 'posting';
   }
+  if (getEnvValue('NEXT_PUBLIC_SHINERIUM_ENABLED') === 'true') {
+    return 'proposing';
+  }
   return getEnvValue('NEXT_PUBLIC_NETWORK_VERIFICATION_TYPE') as NetworkVerificationTypeEnvs || 'mining';
 })();
 

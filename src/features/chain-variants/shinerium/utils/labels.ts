@@ -66,6 +66,9 @@ const CONTRACTS: Readonly<Partial<Record<string, string>>> = {
 
 const PROPOSER_REWARD_TYPES: ReadonlySet<string> = new Set([ 'poq', 'ecosystem', 'support' ]);
 
+export const BLOCK_PROPOSER_HINT = 'The committee member that proposed this block: the leader of its view in SmartFHS consensus, ' +
+  'by its seat in the epoch\'s committee and its reward address. The other members validate the block and sign its quorum certificate';
+
 export const EPOCH_QCS_HINT = 'The quorum certificates of the epoch\'s blocks before its carrier, each carried by the block after it: ' +
   'a quiet epoch of three blocks has two';
 

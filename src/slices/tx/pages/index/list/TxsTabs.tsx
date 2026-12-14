@@ -104,7 +104,7 @@ const TxsTabs = ({ parentTab, tabsHeight, ...rest }: Props) => {
     },
   });
 
-  const verifiedTitle = capitalize(getChainValidationActionText(chainConfig));
+  const verifiedTitle = capitalize(getChainValidationActionText(chainConfig, 'transaction'));
 
   const tabs: Array<TabItemRegular> = [
     {

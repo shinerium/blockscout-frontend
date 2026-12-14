@@ -17,10 +17,11 @@ import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
-const CERTIFICATE_HINT = 'The quorum certificate that makes the block certified: the committee members that signed it. The next block carries it';
+const CERTIFICATE_HINT = 'The quorum certificate that certifies this block: the validators that signed it. The next block carries it';
 const CARRIER_CERTIFICATE_HINT = 'A carrier\'s certificates travel in empty blocks above it, which are discarded when its epoch ends. ' +
   'They serve as the next epoch\'s genesis certificate, which the next block names without their signatures';
-const JUSTIFY_HINT = 'The quorum certificate of the parent block, which this block carries as its justification';
+const JUSTIFY_HINT = 'The quorum certificate of the parent block, which this block carries as its justification: ' +
+  'the validators that signed the parent';
 const EPOCH_START_HINT = 'An epoch\'s first block carries the epoch\'s genesis certificate: the block below it as view 0, ' +
   'without the signatures that made that block final';
 
@@ -48,7 +49,7 @@ const BlockDetailsShineriumCertificate = ({ certificate, blockLabel, blockNumber
     <VStack alignItems="flex-start" gap={ 2 } w="100%">
       <HStack gap={ 1 } flexWrap="wrap">
         <Skeleton loading={ isLoading }>
-          { certificate.signers.length } of { size } members signed, view { certificate.view ?? '-' },
+          { certificate.signers.length } of { size } validators signed, view { certificate.view ?? '-' },
           { ' ' }{ certificate.scheme.name ?? `scheme ${ certificate.scheme.id ?? '-' }` }; { blockLabel }
         </Skeleton>
         <BlockEntity number={ blockNumber } noIcon isLoading={ isLoading }/>
@@ -95,7 +96,7 @@ const BlockDetailsShineriumOwnCertificate = ({ certificate, isLoading }: Certifi
   return (
     <>
       <DetailedInfo.ItemLabel hint={ isCarrier ? CARRIER_CERTIFICATE_HINT : CERTIFICATE_HINT } isLoading={ isLoading }>
-        Quorum certificate
+        Block QC
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue>
         { isCarrier ? (
@@ -119,7 +120,7 @@ const BlockDetailsShineriumJustify = ({ certificate, isLoading }: CertificateIte
   return (
     <>
       <DetailedInfo.ItemLabel hint={ isEpochStart ? EPOCH_START_HINT : JUSTIFY_HINT } isLoading={ isLoading }>
-        Justifies
+        Parent QC
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue>
         { isEpochStart ? (

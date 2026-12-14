@@ -16,6 +16,9 @@ export default function getChainValidatorTitle() {
     case 'fee reception': {
       return 'fee recipient';
     }
+    case 'proposing': {
+      return 'block proposer';
+    }
     default: {
       return 'miner';
     }
