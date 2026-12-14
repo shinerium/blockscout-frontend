@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box } from '@chakra-ui/react';
+import { Box, GridItem, HStack } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -12,21 +12,33 @@ import ShineriumEpochEntity from 'src/features/chain-variants/shinerium/componen
 import config from 'src/config';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
-import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 
+import { Heading } from 'src/toolkit/chakra/heading';
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Truncate } from 'src/toolkit/components/truncation/Truncate';
 
 import { getBlockEpoch, getShineriumBlock, isCarrier } from '../../utils/shinerium-data';
 import BlockDetailsShineriumConsensus from './BlockDetailsShineriumConsensus';
 
-const COMMITTEE_REWARD_HINT = 'What this carrier pays for the epoch\'s validation: the committee members\' shares and ' +
-  'the Proof-of-Qualification miner\'s. The funds\' shares come on top';
+const CARRIER_CONTROL_BLOCK_HINT = 'The control block this carrier carries, which starts the next epoch: ' +
+  'the number of that epoch and the control block\'s hash';
+const CONTROL_BLOCK_HINT = 'The control block that starts the block\'s epoch: the number of the epoch and the control block\'s hash';
 
 interface Props {
   readonly block: schemas['BlockResponse'];
   readonly isLoading: boolean;
 }
+
+interface EpochNumberProps {
+  readonly number: number;
+  readonly isLoading: boolean;
+}
+
+const BlockDetailsShineriumEpochNumber = ({ number, isLoading }: EpochNumberProps) => (
+  config.features.shinerium.isEnabled ?
+    <ShineriumEpochEntity number={ number } noIcon isLoading={ isLoading }/> :
+    <Skeleton loading={ isLoading }>{ number }</Skeleton>
+);
 
 const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
   const data = getShineriumBlock(block);
@@ -37,10 +49,16 @@ const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
 
   const epoch = getBlockEpoch(data);
   const isCarrierBlock = isCarrier(data);
-  const reward = isCarrierBlock && data.reward && data.reward !== '0' ? data.reward : null;
 
   return (
     <>
+      <DetailedInfo.ItemDivider/>
+      <GridItem colSpan={{ base: undefined, lg: 2 }} mt={{ base: 4, lg: 0 }}>
+        <Skeleton loading={ isLoading } w="fit-content">
+          <Heading level="3" textStyle={{ base: 'heading.sm', lg: 'heading.md' }}>Consensus</Heading>
+        </Skeleton>
+      </GridItem>
+
       { epoch !== null && (
         <>
           <DetailedInfo.ItemLabel
@@ -50,9 +68,7 @@ const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
             Epoch
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue>
-            { config.features.shinerium.isEnabled ?
-              <ShineriumEpochEntity number={ epoch } noIcon isLoading={ isLoading }/> :
-              <Skeleton loading={ isLoading }>{ epoch }</Skeleton> }
+            <BlockDetailsShineriumEpochNumber number={ epoch } isLoading={ isLoading }/>
           </DetailedInfo.ItemValue>
         </>
       ) }
@@ -74,52 +90,23 @@ const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
 
       { data.control_block_number !== null && (
         <>
-          <DetailedInfo.ItemLabel
-            hint={ isCarrierBlock ?
-              'The control block this carrier carries, which starts the next epoch' :
-              'The control block of the block\'s epoch' }
-            isLoading={ isLoading }
-          >
+          <DetailedInfo.ItemLabel hint={ isCarrierBlock ? CARRIER_CONTROL_BLOCK_HINT : CONTROL_BLOCK_HINT } isLoading={ isLoading }>
             Control block
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue flexWrap="nowrap" columnGap={ 2 }>
-            <Skeleton loading={ isLoading } flexShrink={ 0 }>{ data.control_block_number }</Skeleton>
+            <HStack gap={ 1 } flexShrink={ 0 }>
+              <Skeleton loading={ isLoading }>Epoch</Skeleton>
+              <BlockDetailsShineriumEpochNumber number={ data.control_block_number } isLoading={ isLoading }/>
+            </HStack>
             { data.control_block_hash && (
               <>
+                <Skeleton loading={ isLoading } color="text.secondary" flexShrink={ 0 }>·</Skeleton>
                 <Box overflow="hidden" color="text.secondary">
                   <Truncate value={ data.control_block_hash } loading={ isLoading }/>
                 </Box>
                 <CopyToClipboard text={ data.control_block_hash } isLoading={ isLoading }/>
               </>
             ) }
-          </DetailedInfo.ItemValue>
-        </>
-      ) }
-
-      { reward && (
-        <>
-          <DetailedInfo.ItemLabel
-            hint={ COMMITTEE_REWARD_HINT }
-            isLoading={ isLoading }
-          >
-            Committee reward
-          </DetailedInfo.ItemLabel>
-          <DetailedInfo.ItemValue>
-            <NativeCoinValue amount={ reward } accuracy={ 0 } loading={ isLoading }/>
-          </DetailedInfo.ItemValue>
-        </>
-      ) }
-
-      { data.total_supply && (
-        <>
-          <DetailedInfo.ItemLabel
-            hint="The supply after this block, as its header gives it"
-            isLoading={ isLoading }
-          >
-            Total supply
-          </DetailedInfo.ItemLabel>
-          <DetailedInfo.ItemValue>
-            <NativeCoinValue amount={ data.total_supply } loading={ isLoading }/>
           </DetailedInfo.ItemValue>
         </>
       ) }

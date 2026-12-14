@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   formatBondStatus,
+  formatCommitteeChanges,
   formatCountOfQcs,
   formatJoinedSeal,
   formatLocation,
@@ -145,5 +146,19 @@ describe('formatJoinedSeal', () => {
   it('leaves out a tier the explorer does not know', () => {
     expect(formatJoinedSeal({ nonce: '0x0000000000040209', porc_generation: 4, porc_version: 2, tier: null }))
       .toBe('Seated by a resource proof of PoRC generation 4 (version 2)');
+  });
+});
+
+describe('formatCommitteeChanges', () => {
+  it('gives the nodes that joined and the members that left', () => {
+    expect(formatCommitteeChanges({ joined_count: 1, removed_count: 2 })).toBe('1 / 2');
+    expect(formatCommitteeChanges({ joined_count: 0, removed_count: 0 })).toBe('0 / 0');
+  });
+
+  it('is a dash for the genesis\'s control block, or a record not stored yet', () => {
+    expect(formatCommitteeChanges(null)).toBe('-');
+    expect(formatCommitteeChanges({ joined_count: null, removed_count: null })).toBe('-');
+    expect(formatCommitteeChanges({ joined_count: 1, removed_count: null })).toBe('-');
+    expect(formatCommitteeChanges({ joined_count: null, removed_count: 1 })).toBe('-');
   });
 });

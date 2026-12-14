@@ -29,6 +29,7 @@ import useBlockDepositsQuery from 'src/features/chain-variants/beacon-chain/page
 import useBlockWithdrawalsQuery from 'src/features/chain-variants/beacon-chain/pages/block/useBlockWithdrawalsQuery';
 import BlockCeloEpochTag from 'src/features/chain-variants/celo/pages/block/BlockCeloEpochTag';
 import BlockShineriumCarrierTag from 'src/features/chain-variants/shinerium/pages/block/BlockShineriumCarrierTag';
+import BlockShineriumProposerSeat from 'src/features/chain-variants/shinerium/pages/block/BlockShineriumProposerSeat';
 import { getWithdrawalsNaming } from 'src/features/chain-variants/shinerium/utils/withdrawals-naming';
 import useBlockBlobTxsQuery from 'src/features/data-availability/hooks/useBlockBlobTxsQuery';
 import { useMultichainContext } from 'src/features/multichain/context';
@@ -209,6 +210,7 @@ const BlockPageContent = () => {
           <chakra.span flexShrink={ 0 }>
             { capitalize(getChainValidatorTitle()) }
           </chakra.span>
+          <BlockShineriumProposerSeat height={ blockQuery.data.height } isLoading={ blockQuery.isPlaceholderData }/>
           <AddressEntity address={ blockQuery.data.miner }/>
         </Skeleton>
       ) }

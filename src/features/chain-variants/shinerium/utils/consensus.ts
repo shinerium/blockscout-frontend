@@ -2,7 +2,13 @@
 
 import { capitalize } from 'es-toolkit';
 
-import type { ShineriumCertificate, ShineriumJoinedSeal, ShineriumLocation, ShineriumRemoval } from '../types/api';
+import type {
+  ShineriumCertificate,
+  ShineriumControlBlockEndedEpoch,
+  ShineriumJoinedSeal,
+  ShineriumLocation,
+  ShineriumRemoval,
+} from '../types/api';
 
 import type { BadgeProps } from 'src/toolkit/chakra/badge';
 
@@ -87,4 +93,14 @@ export const shortenIdentity = (identity: string): string => {
 export const formatJoinedSeal = (seal: ShineriumJoinedSeal): string => {
   const tier = seal.tier ? `, ${ seal.tier } tier` : '';
   return `Seated by a resource proof of PoRC generation ${ seal.porc_generation } (version ${ seal.porc_version }${ tier })`;
+};
+
+export const formatCommitteeChanges = (
+  endedEpoch: Pick<ShineriumControlBlockEndedEpoch, 'joined_count' | 'removed_count'> | null,
+): string => {
+  if (!endedEpoch || endedEpoch.joined_count === null || endedEpoch.removed_count === null) {
+    return '-';
+  }
+
+  return `${ endedEpoch.joined_count } / ${ endedEpoch.removed_count }`;
 };

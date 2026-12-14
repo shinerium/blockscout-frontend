@@ -6,7 +6,7 @@ import React from 'react';
 
 import { useSettingsContext } from 'src/shell/top-bar/settings/context';
 
-import dayjs from 'src/shared/date-and-time/dayjs';
+import dayjs, { formatWithUtcOffset } from 'src/shared/date-and-time/dayjs';
 import TextSeparator from 'src/shared/texts/TextSeparator';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -46,7 +46,7 @@ const DetailedInfoTimestamp = ({ timestamp, isLoading, noRelativeTime, ...rest }
 
   const timeText = (() => {
     if (format.includes('local')) {
-      return dayjs(timestamp).format('llll');
+      return formatWithUtcOffset(dayjs(timestamp));
     }
 
     if (format.includes('utc')) {

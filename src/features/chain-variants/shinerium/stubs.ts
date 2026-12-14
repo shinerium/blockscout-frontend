@@ -4,6 +4,7 @@ import type {
   ShineriumAccount,
   ShineriumBlockConsensus,
   ShineriumCheckpoint,
+  ShineriumControlBlock,
   ShineriumEpoch,
   ShineriumEpochDetailed,
   ShineriumEpochProgress,
@@ -169,8 +170,32 @@ export const SHINERIUM_VALIDATOR_EPOCH: ShineriumValidatorEpoch = {
 export const SHINERIUM_BLOCK_CONSENSUS: ShineriumBlockConsensus = {
   epoch: 287,
   view: 4106,
+  proposer: {
+    index: 1,
+    identity: '0xccc31774059cb9bb8b667e3693d31052f555e6328b18f73c79ac862b78530a18',
+    ed_address_hash: '0x9434c7b49e217ba9a65c427b8de9cff2c77fde80',
+    name: null,
+  },
   justify: null,
   certificate: null,
+};
+
+export const SHINERIUM_CONTROL_BLOCK: ShineriumControlBlock = {
+  number: 8391,
+  hash: '0x2ad4426aab3587710d91a074e116ed08a18a340993b3ee69bc246f67edd7c1f6',
+  timestamp: '2026-12-14T18:32:26.000000Z',
+  carrier_block_number: 2838678,
+  committee_hash: '0xb78db5a16f92f18c75e139583b41b5c4ee18a3a58d582683f76e4c5da8f48b01',
+  committee_size: 7,
+  ended_epoch: {
+    number: 8390,
+    first_block_number: 2838167,
+    qcs: 511,
+    signed: 3577,
+    absent_kept: 0,
+    joined_count: 0,
+    removed_count: 0,
+  },
 };
 
 export const SHINERIUM_METADATA: ShineriumMetadata = {

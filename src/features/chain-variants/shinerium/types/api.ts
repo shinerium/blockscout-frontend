@@ -297,8 +297,34 @@ export interface ShineriumCertificate {
 export interface ShineriumBlockConsensus {
   readonly epoch: number | null;
   readonly view: number | null;
+  readonly proposer: ShineriumCertificateSigner | null;
   readonly justify: ShineriumCertificate | null;
   readonly certificate: ShineriumCertificate | null;
+}
+
+export interface ShineriumControlBlockEndedEpoch {
+  readonly number: number;
+  readonly first_block_number: number;
+  readonly qcs: number | null;
+  readonly signed: number | null;
+  readonly absent_kept: number | null;
+  readonly joined_count: number | null;
+  readonly removed_count: number | null;
+}
+
+export interface ShineriumControlBlock {
+  readonly number: number;
+  readonly hash: string;
+  readonly timestamp: string;
+  readonly carrier_block_number: number | null;
+  readonly committee_hash: string | null;
+  readonly committee_size: number;
+  readonly ended_epoch: ShineriumControlBlockEndedEpoch | null;
+}
+
+export interface ShineriumControlBlocksResponse {
+  readonly items: Array<ShineriumControlBlock>;
+  readonly next_page_params: { readonly number: number } | null;
 }
 
 export interface ShineriumMetadataReferences {

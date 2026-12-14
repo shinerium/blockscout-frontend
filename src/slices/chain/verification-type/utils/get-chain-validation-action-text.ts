@@ -2,7 +2,7 @@
 
 import config from 'src/config';
 
-export default function getChainValidationActionText(chainConfig = config) {
+export default function getChainValidationActionText(chainConfig = config, subject: 'block' | 'transaction' = 'block') {
   switch (chainConfig.chain.verificationType) {
     case 'validation': {
       return 'validated';
@@ -15,6 +15,9 @@ export default function getChainValidationActionText(chainConfig = config) {
     }
     case 'fee reception': {
       return 'validated';
+    }
+    case 'proposing': {
+      return subject === 'block' ? 'proposed' : 'validated';
     }
     default: {
       return 'mined';

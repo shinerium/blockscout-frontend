@@ -11,6 +11,7 @@ import type {
 import type {
   ShineriumBlockConsensus,
   ShineriumCheckpoint,
+  ShineriumControlBlocksResponse,
   ShineriumEpochDetailed,
   ShineriumEpochProgress,
   ShineriumEpochsResponse,
@@ -187,6 +188,11 @@ export const CORE_API_MISC_RESOURCES = {
     filterFields: [],
     paginated: true,
   },
+  shinerium_control_blocks: {
+    path: '/api/v2/shinerium/control-blocks',
+    filterFields: [],
+    paginated: true,
+  },
   shinerium_epoch_progress: {
     path: '/api/v2/shinerium/epochs/current',
   },
@@ -353,6 +359,7 @@ R extends 'core:validators_zilliqa' ? paths['/api/v2/validators/zilliqa']['get']
 R extends 'core:validator_zilliqa' ? paths['/api/v2/validators/zilliqa/{bls_public_key}']['get'] :
 R extends 'core:epochs_celo' ? paths['/api/v2/celo/epochs']['get'] :
 R extends 'core:shinerium_epochs' ? ShineriumEpochsResponse :
+R extends 'core:shinerium_control_blocks' ? ShineriumControlBlocksResponse :
 R extends 'core:shinerium_epoch_progress' ? ShineriumEpochProgress :
 R extends 'core:shinerium_checkpoint' ? ShineriumCheckpoint :
 R extends 'core:shinerium_throughput' ? ShineriumThroughput :

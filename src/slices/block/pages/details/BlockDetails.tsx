@@ -16,7 +16,10 @@ import GasUsed from 'src/slices/gas/components/GasUsed';
 
 import BlockDetailsBaseFeeCelo from 'src/features/chain-variants/celo/pages/block/BlockDetailsBaseFeeCelo';
 import BlockDetailsShinerium from 'src/features/chain-variants/shinerium/pages/block/BlockDetailsShinerium';
+import BlockDetailsShineriumEconomy from 'src/features/chain-variants/shinerium/pages/block/BlockDetailsShineriumEconomy';
 import BlockDetailsShineriumHashes from 'src/features/chain-variants/shinerium/pages/block/BlockDetailsShineriumHashes';
+import BlockShineriumProposerSeat from 'src/features/chain-variants/shinerium/pages/block/BlockShineriumProposerSeat';
+import { BLOCK_PROPOSER_HINT } from 'src/features/chain-variants/shinerium/utils/labels';
 import { getWithdrawalsNaming } from 'src/features/chain-variants/shinerium/utils/withdrawals-naming';
 import BlockDetailsZilliqaQuorumCertificate from 'src/features/chain-variants/zilliqa/pages/block/BlockDetailsZilliqaQuorumCertificate';
 import BlockDetailsBlobInfo from 'src/features/data-availability/pages/block/BlockDetailsBlobInfo';
@@ -61,7 +64,9 @@ interface Props {
 }
 
 const rollupFeature = config.features.rollup;
+const shineriumFeature = config.features.shinerium;
 const withdrawalsNaming = getWithdrawalsNaming();
+const minerHint = shineriumFeature.isEnabled ? BLOCK_PROPOSER_HINT : 'A block producer who successfully included the block onto the blockchain';
 
 const BlockDetails = ({ query }: Props) => {
   const router = useRouter();
@@ -244,7 +249,7 @@ const BlockDetails = ({ query }: Props) => {
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue>
             <Skeleton loading={ isPlaceholderData }>
-              { data.size.toLocaleString() }
+              { data.size.toLocaleString() } bytes
             </Skeleton>
           </DetailedInfo.ItemValue>
         </>
@@ -338,12 +343,13 @@ const BlockDetails = ({ query }: Props) => {
       { !config.slices.block.hiddenFields?.miner && (
         <>
           <DetailedInfo.ItemLabel
-            hint="A block producer who successfully included the block onto the blockchain"
+            hint={ minerHint }
             isLoading={ isPlaceholderData }
           >
             { capitalize(validatorTitle) }
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue>
+            <BlockShineriumProposerSeat height={ data.height } isLoading={ isPlaceholderData } mr={ 2 }/>
             <AddressEntity
               address={ data.miner }
               isLoading={ isPlaceholderData }
@@ -552,6 +558,8 @@ const BlockDetails = ({ query }: Props) => {
         </>
       ) }
 
+      <BlockDetailsShineriumEconomy block={ data } isLoading={ isPlaceholderData }/>
+
       { /* ADDITIONAL INFO */ }
       <CollapsibleDetails loading={ isPlaceholderData } mt={ 6 } gridColumn={{ base: undefined, lg: '1 / 3' }}>
         <GridItem colSpan={{ base: undefined, lg: 2 }} mt={{ base: 1, lg: 4 }}/>
@@ -635,7 +643,7 @@ const BlockDetails = ({ query }: Props) => {
           </>
         ) }
 
-        { data.difficulty && (
+        { data.difficulty && !shineriumFeature.isEnabled && (
           <>
             <DetailedInfo.ItemLabel
               hint={ `Block difficulty for ${ validatorTitle }, used to calibrate block generation time` }
@@ -649,7 +657,7 @@ const BlockDetails = ({ query }: Props) => {
             </DetailedInfo.ItemValue>
           </>
         ) }
-        { data.total_difficulty && (
+        { data.total_difficulty && !shineriumFeature.isEnabled && (
           <>
             <DetailedInfo.ItemLabel
               hint="Total difficulty of the chain until this block"
