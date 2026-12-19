@@ -59,6 +59,7 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/validators/[id]': 'Validator details',
   '/epochs': 'Epochs',
   '/epochs/[number]': 'Epoch details',
+  '/control-block/[number]': 'Control block details',
   '/metadata/[hash]': 'Metadata details',
   '/node-sync': 'Sync checkpoint',
   '/nodes': 'Shine releases',

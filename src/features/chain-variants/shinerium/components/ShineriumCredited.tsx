@@ -10,7 +10,7 @@ import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 
 interface Props {
-  readonly figures: ShineriumRecordFigures;
+  readonly figures: Pick<ShineriumRecordFigures, 'credited' | 'correlated'>;
   readonly qcs: number | null;
   readonly isLoading: boolean;
 }

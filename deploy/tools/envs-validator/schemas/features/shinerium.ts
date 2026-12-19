@@ -38,8 +38,6 @@ const nodeReleaseSchema = yup
     version: yup.string().required(),
     sequence: yup.number().integer().positive().required(),
     released: yup.string().required(),
-    update_url: yup.string().test(urlTest).required(),
-    signature_namespace: yup.string().required(),
     keys: keysSchema,
   });
 
@@ -83,7 +81,7 @@ export const shineriumSchema = yup
         is: isShinerium,
         then: (schema) => schema.test(
           'shape',
-          'Invalid schema for NEXT_PUBLIC_SHINERIUM_NODE_RELEASE, it should have version, sequence, released, update_url, signature_namespace and keys (name, SHA256 fingerprint)',
+          'Invalid schema for NEXT_PUBLIC_SHINERIUM_NODE_RELEASE, it should have version, sequence, released and keys (name, SHA256 fingerprint)',
           (data) => data === undefined || nodeReleaseSchema.isValidSync(data),
         ),
         otherwise: (schema) => schema.test(...notWithoutShinerium('NEXT_PUBLIC_SHINERIUM_NODE_RELEASE')),

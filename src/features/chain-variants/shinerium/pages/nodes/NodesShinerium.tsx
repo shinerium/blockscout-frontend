@@ -6,9 +6,6 @@ import React from 'react';
 
 import PageTitle from 'src/shell/page/title/PageTitle';
 
-import ShineriumCodeSnippet from 'src/features/chain-variants/shinerium/components/ShineriumCodeSnippet';
-import { getInstallCommands } from 'src/features/chain-variants/shinerium/utils/node-setup';
-
 import config from 'src/config';
 
 import { Heading } from 'src/toolkit/chakra/heading';
@@ -39,17 +36,6 @@ const NodesShinerium = () => {
         { release ? (
           <>
             <NodesShineriumRelease release={ release }/>
-
-            <Heading level="3" mt={ 6 }>Install a node</Heading>
-            <Box>
-              On a fresh Debian host, as the user <Code>shine</Code>, check the installer before you run it:
-            </Box>
-            <ShineriumCodeSnippet code={ getInstallCommands(release.update_url, release.signature_namespace) } isLoading={ false }/>
-            <Box color="text.secondary">
-              The <Code>awk</Code> line prints the release keys&apos; fingerprints: they must be the ones above, never the update
-              server&apos;s. <Code>ssh-keygen -Y verify</Code> checks the release&apos;s signature, and <Code>sha256sum</Code> the
-              installer.
-            </Box>
 
             <Heading level="3" mt={ 6 }>Update a node</Heading>
             <Box>

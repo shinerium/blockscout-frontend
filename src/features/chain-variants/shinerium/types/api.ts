@@ -327,6 +327,37 @@ export interface ShineriumControlBlocksResponse {
   readonly next_page_params: { readonly number: number } | null;
 }
 
+interface ShineriumControlBlockMember {
+  readonly index: number;
+  readonly identity: string;
+  readonly ed_address_hash: string;
+  readonly name: string | null;
+}
+
+export interface ShineriumControlBlockEndingMember extends ShineriumControlBlockMember {
+  readonly signed: number | null;
+  readonly correlated: number | null;
+  readonly credited: number | null;
+  readonly removal: ShineriumRemoval | null;
+}
+
+export interface ShineriumControlBlockSeatedMember extends ShineriumControlBlockMember {
+  readonly slow: number | null;
+  readonly missed_by: number | null;
+  readonly is_joined: boolean;
+}
+
+// parent_hash, qualification_difficulty, poq_miner_hash and missed_by come from the node's JSON (raw), null without it.
+export interface ShineriumControlBlockDetailed extends ShineriumControlBlock {
+  readonly parent_hash: string | null;
+  readonly qualification_difficulty: string | null;
+  readonly poq_miner_hash: string | null;
+  readonly ending_committee: Array<ShineriumControlBlockEndingMember>;
+  readonly seated_committee: Array<ShineriumControlBlockSeatedMember>;
+  readonly joined: Array<ShineriumJoinedNode> | null;
+  readonly raw: Record<string, unknown> | null;
+}
+
 export interface ShineriumMetadataReferences {
   readonly ipfs: string | null;
   readonly url: string | null;

@@ -5,6 +5,7 @@ import type {
   ShineriumBlockConsensus,
   ShineriumCheckpoint,
   ShineriumControlBlock,
+  ShineriumControlBlockDetailed,
   ShineriumEpoch,
   ShineriumEpochDetailed,
   ShineriumEpochProgress,
@@ -196,6 +197,38 @@ export const SHINERIUM_CONTROL_BLOCK: ShineriumControlBlock = {
     joined_count: 0,
     removed_count: 0,
   },
+};
+
+export const SHINERIUM_CONTROL_BLOCK_DETAILED: ShineriumControlBlockDetailed = {
+  ...SHINERIUM_CONTROL_BLOCK,
+  parent_hash: '0x7b0e6a5bfa7d4e1d8a9c2c3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a',
+  qualification_difficulty: '1024',
+  poq_miner_hash: null,
+  ending_committee: [
+    {
+      index: 0,
+      identity: '0x7a8c7e56b6d2741a685511134b3e7e44c7a044784566e2c84e91816a730ea791',
+      ed_address_hash: '0x62adbfea805c0baf48b88a9e8c011dae7e450765',
+      name: 'SCM01',
+      signed: 511,
+      correlated: 0,
+      credited: 511,
+      removal: null,
+    },
+  ],
+  seated_committee: [
+    {
+      index: 0,
+      identity: '0x7a8c7e56b6d2741a685511134b3e7e44c7a044784566e2c84e91816a730ea791',
+      ed_address_hash: '0x62adbfea805c0baf48b88a9e8c011dae7e450765',
+      name: 'SCM01',
+      slow: 0,
+      missed_by: 0,
+      is_joined: false,
+    },
+  ],
+  joined: [],
+  raw: { number: '0x20c7' },
 };
 
 export const SHINERIUM_METADATA: ShineriumMetadata = {

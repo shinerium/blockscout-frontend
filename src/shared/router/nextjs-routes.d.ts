@@ -59,6 +59,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/chain/[chain_slug_or_id]/visualize/sol2uml", { "chain_slug_or_id": string }>
     | StaticRoute<"/chakra">
     | StaticRoute<"/contract-verification">
+    | DynamicRoute<"/control-block/[number]", { "number": string }>
     | StaticRoute<"/deposits">
     | StaticRoute<"/dispute-games">
     | StaticRoute<"/ecosystems">

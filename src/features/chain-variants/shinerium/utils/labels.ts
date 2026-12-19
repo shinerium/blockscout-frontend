@@ -78,6 +78,14 @@ export const CREDITED_HINT = 'The certificates the carrier pays the member for: 
 export const SLOW_HINT = 'The consecutive epochs before this one that found the member slow, its votes reaching most leaders ' +
   'only after they had proposed again. At two it leads no views and may give way to a candidate';
 
+export const QUALIFICATION_DIFFICULTY_HINT = 'The control block\'s difficulty: the qualification difficulty of the best node it seats, ' +
+  'from its Proof-of-Qualification. Unlike a transaction block\'s difficulty, it has a meaning in SmartFHS';
+
+export const POQ_MINER_HINT = 'The node whose Proof-of-Qualification the control block records, when a node joins the committee';
+
+export const MISSED_BY_HINT = 'How many members missed it without any member having seen it since. ' +
+  'More than the committee tolerates Byzantine members make it absent';
+
 export const VALIDATOR_LOCATION_HINT = 'Where the beacons placed the validator when it joined its latest committee, ' +
   'or what the genesis declares: country, region and autonomous system';
 

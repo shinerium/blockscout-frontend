@@ -7,7 +7,7 @@ import type { ShineriumControlBlock } from 'src/features/chain-variants/shineriu
 
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 
-import ShineriumEpochEntity from 'src/features/chain-variants/shinerium/components/ShineriumEpochEntity';
+import ShineriumControlBlockEntity from 'src/features/chain-variants/shinerium/components/ShineriumControlBlockEntity';
 import { formatCommitteeChanges } from 'src/features/chain-variants/shinerium/utils/consensus';
 
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
@@ -27,7 +27,7 @@ const ControlBlocksShineriumTableItem = ({ item, isLoading }: Props) => {
     <TableRow>
       <TableCell verticalAlign="middle">
         <HStack gap={ 2 }>
-          <ShineriumEpochEntity number={ item.number } noIcon fontWeight={ 700 } isLoading={ isLoading }/>
+          <ShineriumControlBlockEntity number={ item.number } noIcon fontWeight={ 700 } isLoading={ isLoading }/>
           <TimeWithTooltip timestamp={ item.timestamp } isLoading={ isLoading } color="text.secondary"/>
         </HStack>
       </TableCell>

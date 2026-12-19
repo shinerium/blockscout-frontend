@@ -16,7 +16,5 @@ export interface ShineriumNodeRelease {
   readonly version: string;
   readonly sequence: number;
   readonly released: string;
-  readonly update_url: string;
-  readonly signature_namespace: string;
   readonly keys: Array<ShineriumReleaseKey>;
 }

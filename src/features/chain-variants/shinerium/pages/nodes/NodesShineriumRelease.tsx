@@ -10,8 +10,6 @@ import Time from 'src/shared/date-and-time/Time';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
-import { Link } from 'src/toolkit/chakra/link';
-
 interface Props {
   readonly release: ShineriumNodeRelease;
 }
@@ -39,13 +37,6 @@ const NodesShineriumRelease = ({ release }: Props) => {
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue>
         <Time timestamp={ release.released }/>
-      </DetailedInfo.ItemValue>
-
-      <DetailedInfo.ItemLabel hint="Where installShine.sh and checkShine.sh fetch the release">
-        Update server
-      </DetailedInfo.ItemLabel>
-      <DetailedInfo.ItemValue>
-        <Link href={ release.update_url } external wordBreak="break-all">{ release.update_url }</Link>
       </DetailedInfo.ItemValue>
 
       <DetailedInfo.ItemLabel hint="A release is genuine when either key signed its SHA256SUMS">

@@ -7,6 +7,7 @@ import type { schemas } from '@blockscout/api-types';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 
+import ShineriumControlBlockEntity from 'src/features/chain-variants/shinerium/components/ShineriumControlBlockEntity';
 import ShineriumEpochEntity from 'src/features/chain-variants/shinerium/components/ShineriumEpochEntity';
 
 import config from 'src/config';
@@ -38,6 +39,21 @@ const BlockDetailsShineriumEpochNumber = ({ number, isLoading }: EpochNumberProp
   config.features.shinerium.isEnabled ?
     <ShineriumEpochEntity number={ number } noIcon isLoading={ isLoading }/> :
     <Skeleton loading={ isLoading }>{ number }</Skeleton>
+);
+
+interface ControlBlockHashProps {
+  readonly number: number;
+  readonly hash: string;
+  readonly isLoading: boolean;
+}
+
+const BlockDetailsShineriumControlBlockHash = ({ number, hash, isLoading }: ControlBlockHashProps) => (
+  config.features.shinerium.isEnabled ?
+    <ShineriumControlBlockEntity number={ number } text={ hash } noIcon isLoading={ isLoading } overflow="hidden"/> : (
+      <Box overflow="hidden" color="text.secondary">
+        <Truncate value={ hash } loading={ isLoading }/>
+      </Box>
+    )
 );
 
 const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
@@ -101,9 +117,11 @@ const BlockDetailsShinerium = ({ block, isLoading }: Props) => {
             { data.control_block_hash && (
               <>
                 <Skeleton loading={ isLoading } color="text.secondary" flexShrink={ 0 }>·</Skeleton>
-                <Box overflow="hidden" color="text.secondary">
-                  <Truncate value={ data.control_block_hash } loading={ isLoading }/>
-                </Box>
+                <BlockDetailsShineriumControlBlockHash
+                  number={ data.control_block_number }
+                  hash={ data.control_block_hash }
+                  isLoading={ isLoading }
+                />
                 <CopyToClipboard text={ data.control_block_hash } isLoading={ isLoading }/>
               </>
             ) }

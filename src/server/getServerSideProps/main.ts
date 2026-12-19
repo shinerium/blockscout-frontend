@@ -49,6 +49,7 @@ export const disputeGames = factory([ guards.disputeGames ]);
 export const tac = factory([ guards.tac ]);
 export const celo = factory([ guards.celo ]);
 export const epochs = factory([ guards.epochs ]);
+export const shineriumControlBlock = factory([ guards.shinerium ]);
 export const shineriumMetadata = factory([ guards.shinerium ]);
 export const shineriumNodeSync = factory([ guards.shinerium ]);
 export const shineriumNodes = factory([ guards.shinerium ]);

@@ -617,6 +617,16 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
     },
   },
+  '/control-block/[number]': {
+    metadata: {
+      title: {
+        'default': '%chain_name% control block %number% details',
+      },
+      description: {
+        'default': 'View %chain_name% control block %number%: the committee it seats, the record of the epoch it ends, and its JSON.',
+      },
+    },
+  },
   '/epochs/[number]': {
     metadata: {
       title: {
