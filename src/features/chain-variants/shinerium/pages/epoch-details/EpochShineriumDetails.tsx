@@ -8,7 +8,6 @@ import type { ShineriumEpochDetailed } from 'src/features/chain-variants/shineri
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 
 import ShineriumControlBlockEntity from 'src/features/chain-variants/shinerium/components/ShineriumControlBlockEntity';
-
 import { formatShare, getEpochParticipation } from 'src/features/chain-variants/shinerium/utils/consensus';
 import { EPOCH_QCS_HINT } from 'src/features/chain-variants/shinerium/utils/labels';
 

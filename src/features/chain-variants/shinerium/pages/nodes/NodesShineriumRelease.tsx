@@ -10,7 +10,6 @@ import Time from 'src/shared/date-and-time/Time';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
-
 interface Props {
   readonly release: ShineriumNodeRelease;
 }

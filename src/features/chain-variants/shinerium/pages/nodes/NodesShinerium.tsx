@@ -6,7 +6,6 @@ import React from 'react';
 
 import PageTitle from 'src/shell/page/title/PageTitle';
 
-
 import config from 'src/config';
 
 import { Heading } from 'src/toolkit/chakra/heading';
