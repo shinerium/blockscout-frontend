@@ -59,7 +59,7 @@ const ControlBlockShineriumSeatedCommittee = ({ members, isLoading }: Props) => 
       <TableRoot minW="640px">
         <TableHeader>
           <TableRow>
-            <TableColumnHeader width="7%">Seat</TableColumnHeader>
+            <TableColumnHeader width="64px">Seat</TableColumnHeader>
             <TableColumnHeader width="45%">Member</TableColumnHeader>
             <TableColumnHeader width="16%" isNumeric>Missed by<Hint label={ MISSED_BY_HINT } ml={ 1 }/></TableColumnHeader>
             <TableColumnHeader width="16%" isNumeric>Slow<Hint label={ SLOW_HINT } ml={ 1 }/></TableColumnHeader>

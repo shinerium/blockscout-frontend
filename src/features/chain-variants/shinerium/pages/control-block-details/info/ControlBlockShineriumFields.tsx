@@ -17,8 +17,8 @@ import {
   QUALIFICATION_DIFFICULTY_HINT,
 } from 'src/features/chain-variants/shinerium/utils/labels';
 
-import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
+import DetailedInfoTimestamp from 'src/shared/detailed-info/DetailedInfoTimestamp';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -41,7 +41,7 @@ const ControlBlockShineriumFields = ({ data, isLoading }: Props) => {
         Time
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue>
-        <TimeWithTooltip timestamp={ data.timestamp } isLoading={ isLoading }/>
+        <DetailedInfoTimestamp timestamp={ data.timestamp } isLoading={ isLoading }/>
       </DetailedInfo.ItemValue>
 
       <DetailedInfo.ItemLabel hint="The control block's hash" isLoading={ isLoading }>

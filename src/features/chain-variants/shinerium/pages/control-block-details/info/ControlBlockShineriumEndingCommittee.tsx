@@ -69,7 +69,7 @@ const ControlBlockShineriumEndingCommittee = ({ members, qcs, isLoading }: Props
       <TableRoot minW="720px">
         <TableHeader>
           <TableRow>
-            <TableColumnHeader width="7%">Seat</TableColumnHeader>
+            <TableColumnHeader width="64px">Seat</TableColumnHeader>
             <TableColumnHeader width="37%">Member</TableColumnHeader>
             <TableColumnHeader width="14%" isNumeric>Signed</TableColumnHeader>
             <TableColumnHeader width="14%" isNumeric>Correlated<Hint label={ CORRELATED_HINT } ml={ 1 }/></TableColumnHeader>
