@@ -56,7 +56,7 @@ const ControlBlockShineriumSeatedCommitteeItem = ({ member, isLoading }: ItemPro
 const ControlBlockShineriumSeatedCommittee = ({ members, isLoading }: Props) => {
   return (
     <TableContainerScrollable>
-      <TableRoot minW="640px">
+      <TableRoot minW="720px">
         <TableHeader>
           <TableRow>
             <TableColumnHeader width="64px">Seat</TableColumnHeader>

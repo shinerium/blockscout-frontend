@@ -66,7 +66,7 @@ const ControlBlockShineriumEndingCommitteeItem = ({ member, qcs, isLoading }: It
 const ControlBlockShineriumEndingCommittee = ({ members, qcs, isLoading }: Props) => {
   return (
     <TableContainerScrollable>
-      <TableRoot minW="720px">
+      <TableRoot minW="800px">
         <TableHeader>
           <TableRow>
             <TableColumnHeader width="64px">Seat</TableColumnHeader>
