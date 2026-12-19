@@ -7,6 +7,8 @@ import type { ShineriumEpochDetailed } from 'src/features/chain-variants/shineri
 
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 
+import ShineriumControlBlockEntity from 'src/features/chain-variants/shinerium/components/ShineriumControlBlockEntity';
+
 import { formatShare, getEpochParticipation } from 'src/features/chain-variants/shinerium/utils/consensus';
 import { EPOCH_QCS_HINT } from 'src/features/chain-variants/shinerium/utils/labels';
 
@@ -55,10 +57,8 @@ const EpochShineriumDetails = ({ data, isLoading }: Props) => {
         Control block
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue flexWrap="nowrap" columnGap={ 2 }>
-        <Skeleton loading={ isLoading } flexShrink={ 0 }>{ data.number }</Skeleton>
-        <Box overflow="hidden" color="text.secondary">
-          <Truncate value={ data.control_block_hash } loading={ isLoading }/>
-        </Box>
+        <ShineriumControlBlockEntity number={ data.number } noIcon isLoading={ isLoading } flexShrink={ 0 }/>
+        <ShineriumControlBlockEntity number={ data.number } text={ data.control_block_hash } noIcon isLoading={ isLoading } overflow="hidden"/>
         <CopyToClipboard text={ data.control_block_hash } isLoading={ isLoading }/>
       </DetailedInfo.ItemValue>
 
